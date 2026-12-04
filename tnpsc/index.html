@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Station TNPSC Academy | TNEB AE Exam Coaching</title>
+    <!-- Tailwind CSS for responsive utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter for clean, crisp sans-serif typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        brandBlueDark: '#0b4a9f',
+                        brandBlueLight: '#1565c0',
+                        brandLink: '#0b4da2',
+                        pageBg: '#e8f0f8'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#e8f0f8] text-gray-800 font-sans antialiased flex flex-col min-h-screen selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- Top Solid Black Navigation Bar -->
+    <header class="bg-black text-white w-full sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14 sm:h-16">
+                <!-- Brand Logo -->
+                <a href="#" class="text-white font-extrabold text-lg sm:text-xl tracking-tight hover:opacity-90 transition-opacity">
+                    Skill Station TNPSC Academy
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
+                    <a href="#about" class="text-gray-100 hover:text-blue-300 transition-colors">About Us</a>
+                    <a href="#course" class="text-gray-100 hover:text-blue-300 transition-colors">TNEB AE Course</a>
+                    <a href="#schedule" class="text-gray-100 hover:text-blue-300 transition-colors">Batch Schedule</a>
+                    <a href="#syllabus" class="text-gray-100 hover:text-blue-300 transition-colors">Syllabus</a>
+                    <a href="https://wa.me/917305959397?text=Hi%20Skill%20Station%20TNPSC%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20the%20TNEB%20AE%20Course%20starting%20from%207%20Dec." 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="text-gray-100 hover:text-blue-300 transition-colors">
+                        Contact Us
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Toggle Button -->
+                <button id="mobile-menu-btn" 
+                        type="button" 
+                        aria-label="Toggle Menu"
+                        class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-200 hover:text-white hover:bg-gray-900 focus:outline-none">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black border-t border-gray-800 px-4 pt-2 pb-4 space-y-2 text-sm">
+            <a href="#about" class="block py-2 text-gray-200 hover:text-white">About Us</a>
+            <a href="#course" class="block py-2 text-gray-200 hover:text-white">TNEB AE Course</a>
+            <a href="#schedule" class="block py-2 text-gray-200 hover:text-white">Batch Schedule</a>
+            <a href="#syllabus" class="block py-2 text-gray-200 hover:text-white">Syllabus</a>
+            <a href="https://wa.me/917305959397?text=Hi%20Skill%20Station%20TNPSC%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20the%20TNEB%20AE%20Course%20starting%20from%207%20Dec." 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="block py-2 font-semibold text-blue-400 hover:text-blue-300">
+                Contact Us on WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Royal Blue Linear-Gradient Hero Section -->
+        <section id="about" 
+                 style="background: linear-gradient(180deg, #0b4a9f 0%, #1565c0 100%);" 
+                 class="text-white pt-16 pb-28 sm:pt-20 sm:pb-32 px-4 sm:px-6 text-center">
+            <div class="max-w-4xl mx-auto">
+                <!-- Main H1 Heading -->
+                <h1 class="text-4xl sm:text-5xl md:text-[52px] font-extrabold tracking-tight leading-tight mb-5">
+                    Skill Station TNPSC Academy
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-lg sm:text-2xl font-medium text-blue-50 mb-6">
+                    Comprehensive Coaching for TNEB AE Exam (TNPSC CTSE)
+                </p>
+
+                <!-- Description Paragraph -->
+                <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-blue-100 leading-relaxed mb-10 font-normal">
+                    Focused, exam-oriented preparation for Mechanical, Civil, and Electrical Engineering covering both Paper-01 and Paper-02 &mdash; available in Online &amp; Offline modes.
+                </p>
+
+                <!-- Prominent White Rounded CTA Button to WhatsApp -->
+                <div class="flex justify-center">
+                    <a href="https://wa.me/917305959397?text=Hi%20Skill%20Station%20TNPSC%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20the%20TNEB%20AE%20Course%20starting%20from%207%20Dec." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center bg-white text-[#0b4a9f] font-bold text-base sm:text-lg px-8 py-4 rounded-xl shadow-md hover:bg-blue-50 hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200">
+                        Contact Us on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Overlapping Rounded White Content Card -->
+        <section id="course" class="px-4 sm:px-6 lg:px-8 -mt-14 sm:-mt-16 pb-16">
+            <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-[0_8px_30px_rgba(11,74,159,0.08)] border border-blue-50 px-6 py-10 sm:px-12 sm:py-14 text-center">
+                
+                <!-- Prominent Callout Badge -->
+                <div id="schedule" class="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-[#0b4a9f] text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-4">
+                    <span class="w-2 h-2 rounded-full bg-[#1565c0] animate-pulse"></span>
+                    <span>Batch Starts from 7 Dec Onwards</span>
+                </div>
+
+                <!-- Highlighted Course Header -->
+                <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-[#0b4a9f] mb-4 flex items-center justify-center gap-2">
+                    <span>🎓</span>
+                    <span>TNEB AE Exam Comprehensive Course</span>
+                </h2>
+
+                <!-- Concise Course Overview -->
+                <p class="text-gray-700 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-8">
+                    Structured, result-driven classroom and live online coaching exclusively tailored for aspiring Assistant Engineers (AE) under the TNPSC Combined Technical Services Examination.
+                </p>
+
+                <!-- Clear Details Grid -->
+                <div id="syllabus" class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto mb-10 text-left">
+                    <!-- Mode Card -->
+                    <div class="bg-[#f4f8fd] border border-blue-100 rounded-xl p-5">
+                        <div class="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1">Learning Mode</div>
+                        <div class="text-[#0b4a9f] font-bold text-base mb-2">Online &amp; Offline Classes</div>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                            Attend interactive in-person classroom sessions or join live online classes with recorded backup support.
+                        </p>
+                    </div>
+
+                    <!-- Eligible Branches Card -->
+                    <div class="bg-[#f4f8fd] border border-blue-100 rounded-xl p-5">
+                        <div class="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1">Eligible Branches</div>
+                        <div class="text-[#0b4a9f] font-bold text-base mb-2">Mech, Civil &amp; Electrical</div>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                            Dedicated batch modules for Mechanical, Civil, and Electrical &amp; Electronics Engineering (EEE) graduates.
+                        </p>
+                    </div>
+
+                    <!-- Complete Coverage Card -->
+                    <div class="bg-[#f4f8fd] border border-blue-100 rounded-xl p-5">
+                        <div class="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1">Complete Coverage</div>
+                        <div class="text-[#0b4a9f] font-bold text-base mb-2">Paper-01 &amp; Paper-02</div>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                            <strong>Paper-01:</strong> Tamil Eligibility, General Studies &amp; Aptitude.<br>
+                            <strong>Paper-02:</strong> Core Engineering (Degree Standard).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Invitation & Royal-Blue Contact Us Link -->
+                <div class="border-t border-gray-100 pt-8">
+                    <p class="text-gray-700 text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-5">
+                        Admissions open for the <strong>7 Dec batch</strong>. Reach out to us on WhatsApp to request the complete syllabus brochure, batch timings, and fee structure.
+                    </p>
+                    <a href="https://wa.me/917305959397?text=Hi%20Skill%20Station%20TNPSC%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20the%20TNEB%20AE%20Course%20starting%20from%207%20Dec." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-block text-[#0b4a9f] font-bold text-base sm:text-lg hover:underline underline-offset-4 transition-all">
+                        Contact Us
+                    </a>
+                    <p class="text-xs text-gray-400 mt-1">
+                        WhatsApp Admissions Desk: +91 73059 59397
+                    </p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="py-6 text-center text-xs sm:text-sm text-gray-500">
+        <p>&copy; <span id="year"></span> Skill Station TNPSC Academy. All rights reserved.</p>
+    </footer>
+
+    <!-- Interactive Script for Mobile Menu & Dynamic Year -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
