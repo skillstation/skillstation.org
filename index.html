@@ -221,4 +221,310 @@
       text-decoration: none;
     }
 
-    table a:
+    table a:hover {
+      text-decoration: underline;
+    }
+
+    /* NOTE */
+    .note {
+      background: #e8f0fe;
+      border-left: 5px solid var(--primary-blue);
+      padding: 14px 16px;
+      margin-top: 18px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--primary-blue);
+      color: #fff;
+      text-align: center;
+      padding: 28px 20px;
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: #bbdefb;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* POPUP */
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .popup-box {
+      background: #fff;
+      padding: 30px;
+      max-width: 420px;
+      width: 100%;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 8px 26px rgba(0,0,0,0.25);
+    }
+
+    .popup-btn {
+      display: inline-block;
+      margin: 15px 8px 0;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .popup-request {
+      background: var(--primary-blue);
+      color: #fff;
+    }
+
+    .popup-skip {
+      background: #ccc;
+      color: #000;
+    }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 2rem; }
+      header h2 { font-size: 1.1rem; }
+      .nav-container { justify-content: center; }
+      .nav-links { justify-content: center; gap: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-container">
+    <a href="#" class="nav-brand">Skill Station Academy</a>
+    <div class="nav-links">
+      <a href="#jee-neet">JEE / NEET</a>
+      <a href="#gate">GATE</a>
+      <a href="#tnpsc">TNPSC</a>
+      <a href="#placements">Placements & Training</a>
+      <a href="#about-us">About Us</a>
+      <a href="#contact-us">Contact Us</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header>
+  <h1>Skill Station Academy</h1>
+  <h2>IIT Madras Alumni–Led Academic & Career Training Institute</h2>
+  <p>
+    Empowering students and job aspirants through strong conceptual foundations,
+    competitive exam mastery (JEE, NEET, GATE, TNPSC), and industry-aligned placement training.
+  </p>
+  <a class="hero-btn" href="https://wa.me/917305959397" target="_blank">Enquire on WhatsApp</a>
+</header>
+
+<!-- DEV NOTE -->
+<div class="dev-note">
+  <strong>🚧 Website Under Enhancement — Admissions Open!</strong>
+  <p>
+    We are upgrading our online portal. Explore our core academic & career tracks below or message us directly for batch schedules and syllabi.
+  </p>
+  <a class="dev-btn" href="https://wa.me/917305959397" target="_blank">Get Brochure via WhatsApp</a>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <!-- SECTION 1: JEE / NEET -->
+  <section id="jee-neet">
+    <h3>JEE / NEET & Foundation Programs</h3>
+    <p>
+      Designed by IIT alumni to shift students away from rote memorization toward deep analytical problem-solving in Physics, Chemistry, Mathematics, and Biology.
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Program</th>
+            <th>Target Audience</th>
+            <th>Key Focus Areas</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Foundation Batch</strong></td>
+            <td>Classes 8, 9 & 10</td>
+            <td>Core Maths & Science concepts, Olympiad readiness, logical reasoning</td>
+            <td><a href="https://wa.me/917305959397?text=Hi,%20I%20want%20details%20about%20Foundation%20Batch" target="_blank">Enquire</a></td>
+          </tr>
+          <tr>
+            <td><strong>JEE Main & Advanced</strong></td>
+            <td>Classes 11, 12 & Droppers</td>
+            <td>First-principles Physics & Maths, NCERT+ Chemistry, CBT mock test series</td>
+            <td><a href="https://wa.me/917305959397?text=Hi,%20I%20want%20details%20about%20JEE%20Coaching" target="_blank">Enquire</a></td>
+          </tr>
+          <tr>
+            <td><strong>NEET UG Mastery</strong></td>
+            <td>Classes 11, 12 & Droppers</td>
+            <td>Line-by-line NCERT Biology, numerical Physics speed drills, OMR test practice</td>
+            <td><a href="https://wa.me/917305959397?text=Hi,%20I%20want%20details%20about%20NEET%20Coaching" target="_blank">Enquire</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <strong>Highlight:</strong> Small batch sizes ensuring 1-on-1 doubt clearing and personalized performance analytics after every weekly test.
+    </div>
+  </section>
+
+  <!-- SECTION 2: GATE -->
+  <section id="gate">
+    <h3>GATE & Engineering Mathematics</h3>
+    <p>
+      Specialized technical coaching aimed at B.E./B.Tech students targeting top PSU jobs and M.Tech/MS admissions at IITs and IISc.
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Course Module</th>
+            <th>Eligibility</th>
+            <th>Highlights</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Engineering Mathematics & General Aptitude</strong></td>
+            <td>All GATE Streams</td>
+            <td>Covers the high-scoring 28-mark block (Linear Algebra, Calculus, Probability, Verbal & Quant)</td>
+            <td><a href="https://wa.me/917305959397?text=Hi,%20I%20want%20details%20about%20GATE%20Maths%20and%20Aptitude" target="_blank">Enquire</a></td>
+          </tr>
+          <tr>
+            <td><strong>GATE Core Subject Bootcamp</strong></td>
+            <td>2nd, 3rd, Final Year & Graduates</td>
+            <td>30+ years PYQ deep-dive, virtual calculator drills, full-length All-India mock tests</td>
+            <td><a href="https://wa.me/917305959397?text=Hi,%20I%20want%20details%20about%20GATE%20Core%20Coaching" target="_blank">Enquire</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: TNPSC -->
+  <section id="tnpsc">
+    <h3>TNPSC Competitive Exam Coaching</h3>
+    <p>
+      Structured, bilingual (English & Tamil) guidance for Tamil Nadu state government examinations with updated Samacheer Kalvi coverage and current affairs.
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Exam Track</th>
+            <th>Syllabus Coverage</th>
+            <th>Batch Mode</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>TNPSC Group I & II / IIA</strong></td>
+            <td>General Studies, Unit 8 & 9 (TN History & Admin), Prelims + Mains Answer Writing</td>
+            <td>Weekday & Weekend</td>
+            <td><a href="https://wa.me/917305959397?text=Hi,%20I%20want%20details%20about%20TNPSC%20Group%201%20and%202" target="_blank">Enquire</a></td>
+          </tr>
+          <tr>
+            <td><strong>TNPSC Group IV & VAO</strong></td>
+            <td>General Tamil / General English, Aptitude & Mental Ability, General Science</td>
+            <td>Regular & Fast-Track</td>
+            <td><a href="https://wa.me/917305959397?text=Hi,%20I%20want%20details%20about%20TNPSC%20Group%204" target="_blank">Enquire</a></td>
+          </tr>
+          <tr>
+            <td><strong>TNPSC Aptitude Crash Course</strong></td>
+            <td>25/25 Maths & Mental Ability shortcut techniques + 1,000+ practice problems</td>
+            <td>Online / Offline</td>
+            <td><a href="https://wa.me/917305959397?text=Hi,%20I%20want%20details%20about%20TNPSC%20Aptitude" target="_blank">Enquire</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 4: PLACEMENTS & TRAINING -->
+  <section id="placements">
+    <h3>Placements & Corporate Skill Training</h3>
+    <p>
+      Bridging the gap between college academics and corporate hiring standards through hands-on workshops, internships, and placement readiness bootcamps.
+    </p>
+    <ul class="highlight-list">
+      <li><strong>Quantitative Aptitude, Logical Reasoning & Verbal Ability:</strong> Company-specific test prep for TCS, Infosys, Cognizant, Wipro, Zoho, and product startups.</li>
+      <li><strong>Coding & Data Structures Foundations:</strong> Problem-solving in C, C++, Python, and Java along with SQL and core CS fundamentals.</li>
+      <li><strong>Soft Skills & Interview Readiness:</strong> ATS-friendly resume building, Group Discussion (GD) simulations, and mock technical/HR interviews.</li>
+      <li><strong>College Workshops & Internships:</strong> Custom CRT (Campus Recruitment Training) modules and certified project internships for engineering and arts/science colleges.</li>
+    </ul>
+    <div class="note">
+      <strong>For Colleges & Institutions:</strong> Looking to host a Campus Recruitment Training (CRT) drive or technical workshop? <a href="https://wa.me/917305959397?text=Hi,%20we%20want%20to%20discuss%20a%20College%20Placement%20Workshop" target="_blank">Connect with our training team</a>.
+    </div>
+  </section>
+
+  <!-- SECTION 5: ABOUT US -->
+  <section id="about-us">
+    <h3>About Skill Station Academy</h3>
+    <p>
+      Founded and mentored by <strong>IIT Madras alumni</strong>, Skill Station Academy is driven by the mission to make high-quality conceptual education and career mentorship accessible and affordable. Whether a student is aiming for premier engineering/medical institutes, PSU engineering roles, state civil services, or private sector placements, we focus on clarity of thought over mechanical shortcuts.
+    </p>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer id="contact-us">
+  <p><strong>Skill Station Academy</strong> — IIT Madras Alumni–Led Academic & Skill Training Institute</p>
+  <p>
+    Admissions & Enquiries: <a href="https://wa.me/917305959397" target="_blank">+91 73059 59397 (WhatsApp / Call)</a>
+  </p>
+  <p style="font-size: 0.85rem; opacity: 0.85;">&copy; 2026 Skill Station Academy. All Rights Reserved.</p>
+</footer>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popup">
+  <div class="popup-box">
+    <h3>Request Course & Batch Details</h3>
+    <p>Get syllabus PDFs, fee structure, and batch timings instantly via WhatsApp.</p>
+    <a class="popup-btn popup-request" href="https://wa.me/917305959397" target="_blank">Chat on WhatsApp</a>
+    <div class="popup-btn popup-skip" onclick="closePopup()">Skip</div>
+  </div>
+</div>
+
+<script>
+  // Display the course inquiry modal after 5 seconds
+  setTimeout(() => {
+    const popupEl = document.getElementById("popup");
+    if (popupEl) {
+      popupEl.style.display = "flex";
+    }
+  }, 5000);
+
+  // Close the modal popup when clicking 'Skip'
+  function closePopup() {
+    const popupEl = document.getElementById("popup");
+    if (popupEl) {
+      popupEl.style.display = "none";
+    }
+  }
+</script>
+
+</body>
+</html>
