@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Skill Station Academy</title>
+  <title>Skill Station Academy | JEE/NEET, GATE, TNPSC & Placements</title>
 
   <!-- SEO Meta -->
-  <meta name="description" content="Skill Station Academy – IIT Madras alumni-led non-profit institute offering JEE, GATE, Foundation Maths, and Engineering Mathematics programs." />
-  <meta name="keywords" content="Skill Station Academy, JEE Coaching, GATE Maths, Foundation Mathematics, IIT JEE, Engineering Mathematics" />
+  <meta name="description" content="Skill Station Academy – IIT Madras alumni-led institute offering JEE/NEET, GATE, TNPSC exam coaching, and Campus Placements & Skill Training programs." />
+  <meta name="keywords" content="Skill Station Academy, JEE Coaching, NEET Coaching, GATE Maths, TNPSC Coaching, Campus Placements, Aptitude Training" />
 
   <style>
     :root {
@@ -23,6 +23,10 @@
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       background: var(--light-blue);
@@ -33,7 +37,10 @@
     /* NAVBAR */
     nav {
       background: #000;
-      padding: 12px 0;
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
     }
 
     .nav-container {
@@ -43,23 +50,33 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .nav-brand {
       color: #fff;
-      font-weight: 600;
-      font-size: 1.1rem;
+      font-weight: 700;
+      font-size: 1.2rem;
       white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
     }
 
     .nav-links a {
       color: #fff;
-      margin-left: 18px;
       text-decoration: none;
       font-weight: 500;
+      font-size: 0.95rem;
     }
 
     .nav-links a:hover {
+      color: #90caf9;
       text-decoration: underline;
     }
 
@@ -68,7 +85,7 @@
       background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
       color: #fff;
       text-align: center;
-      padding: 90px 20px 70px;
+      padding: 85px 20px 80px;
     }
 
     header h1 {
@@ -83,7 +100,7 @@
     }
 
     header p {
-      max-width: 750px;
+      max-width: 780px;
       margin: 20px auto;
       font-size: 1.1rem;
     }
@@ -96,7 +113,8 @@
       border-radius: 8px;
       font-weight: 600;
       text-decoration: none;
-      margin-top: 20px;
+      margin-top: 15px;
+      transition: background 0.2s;
     }
 
     .hero-btn:hover {
@@ -107,39 +125,74 @@
     .dev-note {
       background: #fff;
       max-width: 900px;
-      margin: -45px auto 40px;
-      padding: 28px;
+      margin: -45px auto 35px;
+      padding: 24px;
       border-radius: 12px;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.12);
       text-align: center;
     }
 
     .dev-note strong {
       color: var(--primary-blue);
-      font-size: 1.2rem;
+      font-size: 1.15rem;
+    }
+
+    .dev-note p {
+      margin: 8px 0 12px;
+    }
+
+    .dev-btn {
+      display: inline-block;
+      background: var(--primary-blue);
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .dev-btn:hover {
+      background: var(--accent-blue);
     }
 
     /* CONTAINER */
     .container {
       max-width: 1100px;
       margin: auto;
-      padding: 20px;
+      padding: 10px 20px 20px;
     }
 
     section {
       background: var(--card-bg);
       margin-bottom: 28px;
-      padding: 26px;
+      padding: 28px;
       border-radius: 12px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      scroll-margin-top: 70px;
     }
 
     section h3 {
       color: var(--primary-blue);
       margin-top: 0;
+      font-size: 1.45rem;
+      border-bottom: 2px solid var(--light-blue);
+      padding-bottom: 8px;
+    }
+
+    .highlight-list {
+      padding-left: 20px;
+      margin: 12px 0;
+    }
+
+    .highlight-list li {
+      margin-bottom: 6px;
     }
 
     /* TABLE */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -149,7 +202,7 @@
     table th,
     table td {
       border: 1px solid #ccc;
-      padding: 10px;
+      padding: 11px;
       text-align: left;
     }
 
@@ -158,153 +211,14 @@
       color: #fff;
     }
 
+    table tr:nth-child(even) {
+      background: #f8fbff;
+    }
+
     table a {
       color: var(--primary-blue);
       font-weight: 600;
       text-decoration: none;
     }
 
-    table a:hover {
-      text-decoration: underline;
-    }
-
-    /* NOTE */
-    .note {
-      background: #e8f0fe;
-      border-left: 5px solid var(--primary-blue);
-      padding: 15px;
-      margin-top: 20px;
-      border-radius: 6px;
-    }
-
-    /* FOOTER */
-    footer {
-      background: var(--primary-blue);
-      color: #fff;
-      text-align: center;
-      padding: 25px;
-      margin-top: 40px;
-    }
-
-    footer a {
-      color: #bbdefb;
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* POPUP */
-    .popup-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.65);
-      z-index: 9999;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .popup-box {
-      background: #fff;
-      padding: 30px;
-      max-width: 420px;
-      border-radius: 12px;
-      text-align: center;
-      box-shadow: 0 8px 26px rgba(0,0,0,0.25);
-    }
-
-    .popup-btn {
-      display: inline-block;
-      margin: 15px 10px 0;
-      padding: 12px 22px;
-      border-radius: 6px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .popup-request {
-      background: var(--primary-blue);
-      color: #fff;
-    }
-
-    .popup-skip {
-      background: #ccc;
-      color: #000;
-    }
-
-    @media (max-width: 768px) {
-      header h1 { font-size: 2rem; }
-      header h2 { font-size: 1.1rem; }
-      .nav-links a { margin-left: 12px; }
-    }
-  </style>
-</head>
-
-<body>
-
-<!-- NAVBAR -->
-<nav>
-  <div class="nav-container">
-    <div class="nav-brand">Skill Station Academy</div>
-    <div class="nav-links">
-      <a href="/about-us">About Us</a>
-      <a href="/tisat">TiSAT</a>
-      <a href="/courses">Courses</a>
-      <a href="/internships">Internships</a>
-      <a href="/workshops">Workshops</a>
-      <a href="/contact-us">Contact Us</a>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
-<header>
-  <h1>Skill Station Academy</h1>
-  <h2>IIT Madras Alumni–Led Academic & Skill Training Institute</h2>
-  <p>
-    Empowering students through strong conceptual foundations,
-    exam-oriented preparation, and industry-aligned training.
-  </p>
-  <a class="hero-btn" href="https://wa.me/917305959397" target="_blank">Contact Us on WhatsApp</a>
-</header>
-
-<!-- DEV NOTE -->
-<div class="dev-note">
-  <strong>🚧 Website Under Development</strong>
-  <p>
-    We are currently enhancing our website.<br>
-    Please revisit later or contact us for course details.
-  </p>
-  <a class="hero-btn" href="https://wa.me/917305959397" target="_blank">Contact Us</a>
-</div>
-
-<!-- CONTENT -->
-<div class="container">
-  <!-- (Your sections remain unchanged below this point) -->
-</div>
-
-<!-- POPUP -->
-<div class="popup-overlay" id="popup">
-  <div class="popup-box">
-    <h3>Request Course Information</h3>
-    <p>Get full details instantly via WhatsApp.</p>
-    <a class="popup-btn popup-request" href="https://wa.me/917305959397" target="_blank">Request via WhatsApp</a>
-    <div class="popup-btn popup-skip" onclick="closePopup()">Skip</div>
-  </div>
-</div>
-
-<script>
-  setTimeout(() => {
-    document.getElementById("popup").style.display = "flex";
-  }, 5000);
-
-  function closePopup() {
-    document.getElementById("popup").style.display = "none";
-  }
-</script>
-
-</body>
-</html>
+    table a:
