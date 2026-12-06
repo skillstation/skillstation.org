@@ -14,7 +14,7 @@ tags:
 
 ## TNEB-Assistant Engineer
 
-1. [Circuit Theory & Network Analysis](261206-TNEB-AE-EEE-Circuit_Theory.pdf) - `Tags: TNEB, AE, EEE`
+1. [Circuit Theory and Network Analysis](261206-TNEB-AE-EEE-Circuit_Theory.pdf) - `Tags: TNEB, AE, EEE` [LOCKED]
 2. [Electrical Machines - DC & Transformers](261206-TNEB-AE-EEE-Electrical_Machines.pdf) - `Tags: TNEB, AE, EEE`
 3. [Power Systems Generation & Transmission](261206-TNEB-AE-EEE-Power_Systems.pdf) - `Tags: TNEB, AE, EEE` [LOCKED]
 4. [Control Systems & Stability Analysis](261206-TNEB-AE-EEE-Control_Systems.pdf) - `Tags: TNEB, AE, EEE`
