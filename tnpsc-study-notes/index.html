@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TNPSC Engineering Study Notes Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation / Hero Header -->
+    <header class="bg-gradient-to-r from-brand-900 via-brand-800 to-blue-700 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="bg-blue-500/30 border border-blue-400/40 text-blue-100 text-xs font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                            Study Repository
+                        </span>
+                        <span id="sourceBadge" class="bg-emerald-500/20 border border-emerald-400/30 text-emerald-100 text-xs font-medium px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Loaded: tnpsc-notes.md
+                        </span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-3">
+                        <i data-lucide="book-open-check" class="w-8 h-8 text-blue-300"></i>
+                        TNPSC Engineering Exam Study Notes
+                    </h1>
+                    <p class="mt-1.5 text-blue-100 text-sm sm:text-base max-w-2xl">
+                        Browse, filter, and download curated engineering PDF notes for TNEB Assistant Engineer and Combined Engineering Services exams.
+                    </p>
+                </div>
+
+                <!-- Access Status Legend -->
+                <div class="flex flex-wrap items-center gap-2.5 self-start md:self-center">
+                    <div class="inline-flex items-center gap-1.5 bg-emerald-500/20 border border-emerald-400/30 text-emerald-100 px-3 py-1.5 rounded-xl text-xs font-medium backdrop-blur-sm">
+                        <i data-lucide="lock-open" class="w-3.5 h-3.5 text-emerald-300"></i>
+                        <span>Open Access (No Password)</span>
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/30 text-amber-100 px-3 py-1.5 rounded-xl text-xs font-medium backdrop-blur-sm">
+                        <i data-lucide="lock" class="w-3.5 h-3.5 text-amber-300"></i>
+                        <span>Password Protected</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Interactive Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Search & Filter Control Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-blue-100 p-5 sm:p-6 mb-8">
+            <!-- Top Row: Search Bar & Exam Tabs -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center pb-5 border-b border-slate-100">
+                
+                <!-- Search Input -->
+                <div class="lg:col-span-5 relative">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                        <i data-lucide="search" class="w-5 h-5 text-brand-500"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search by note title or PDF code (e.g. Circuit, 261206)..." 
+                        class="w-full pl-11 pr-10 py-2.5 bg-blue-50/50 border border-blue-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                    >
+                    <button id="clearSearchBtn" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
+                        <i data-lucide="x-circle" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Exam Filter Pills -->
+                <div class="lg:col-span-7 flex flex-wrap items-center lg:justify-end gap-2" id="examFilterContainer">
+                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">Exam:</span>
+                    <!-- Exam buttons dynamically populated here -->
+                </div>
+            </div>
+
+            <!-- Bottom Row: Tag Toggles -->
+            <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2" id="tagFilterContainer">
+                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1 flex items-center gap-1">
+                        <i data-lucide="tag" class="w-3.5 h-3.5 text-brand-500"></i>
+                        Tags:
+                    </span>
+                    <!-- Tag toggle buttons dynamically populated here -->
+                </div>
+
+                <!-- Quick Tag Actions -->
+                <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
+                    <button id="selectAllTagsBtn" class="text-xs font-medium text-brand-600 hover:text-brand-800 bg-brand-50 hover:bg-brand-100 px-3 py-1.5 rounded-lg transition">
+                        Select All
+                    </button>
+                    <button id="clearAllTagsBtn" class="text-xs font-medium text-slate-600 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition">
+                        Unselect All
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Status Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5 px-1">
+            <div class="flex items-center gap-2">
+                <h2 class="text-lg font-bold text-slate-800">Available Study Notes</h2>
+                <span id="resultsCountBadge" class="bg-brand-100 text-brand-800 text-xs font-bold px-2.5 py-0.5 rounded-full">
+                    0 Notes
+                </span>
+            </div>
+            <p id="activeFilterSummary" class="text-xs text-slate-500">
+                Showing all exams and all selected tags
+            </p>
+        </div>
+
+        <!-- Notes Grid Container -->
+        <div id="notesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Note cards dynamically rendered here -->
+        </div>
+
+        <!-- Empty State (Hidden by default) -->
+        <div id="emptyState" class="hidden bg-white rounded-2xl border border-blue-100 p-12 text-center my-4">
+            <div class="w-16 h-16 bg-blue-50 text-brand-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="file-search" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 mb-1">No matching study notes found</h3>
+            <p class="text-sm text-slate-500 max-w-md mx-auto mb-5">
+                Try adjusting your search query, switching the selected exam, or enabling more subject tags above.
+            </p>
+            <button id="resetFiltersBtn" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                Reset All Filters
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-600">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+                <span>TNPSC Engineering Study Portal &bull; Direct URL Sync (<code class="text-brand-700 font-semibold">tnpsc-notes.md</code>)</span>
+            </div>
+            <div class="flex items-center gap-2 bg-blue-50 border border-blue-200 text-brand-900 px-4 py-2 rounded-xl font-medium">
+                <i data-lucide="mail" class="w-4 h-4 text-brand-600 shrink-0"></i>
+                <span>
+                    To get full access, send email to 
+                    <a href="mailto:admin@skillstation.org" class="text-brand-700 font-bold underline hover:text-brand-900 transition">
+                        admin@skillstation.org
+                    </a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Preview / Download Toast Notification -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 max-w-sm">
+            <div id="toastIconBox" class="bg-brand-500/20 text-brand-400 p-2 rounded-lg shrink-0">
+                <i data-lucide="file-text" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+                <p id="toastTitle" class="text-sm font-semibold text-white truncate">Opening PDF...</p>
+                <p id="toastSubtitle" class="text-xs text-slate-300 truncate">261206-TNEB-AE-EEE-Circuit_Theory.pdf</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Default embedded content matching tnpsc-notes.md (supports [LOCKED] / (Protected) markers)
+        const DEFAULT_MARKDOWN = `---
+exams:
+  - TNEB-Assistant Engineer
+  - Combined Engg Services
+tags:
+  - EEE
+  - Mech
+  - Civil
+  - AE
+  - TNEB
+---
+
+# TNPSC Engineering Exam Study Notes
+
+## TNEB-Assistant Engineer
+
+1. [Circuit Theory & Network Analysis](261206-TNEB-AE-EEE-Circuit_Theory.pdf) - \`Tags: TNEB, AE, EEE\`
+2. [Electrical Machines - DC & Transformers](261206-TNEB-AE-EEE-Electrical_Machines.pdf) - \`Tags: TNEB, AE, EEE\`
+3. [Power Systems Generation & Transmission](261206-TNEB-AE-EEE-Power_Systems.pdf) - \`Tags: TNEB, AE, EEE\` [LOCKED]
+4. [Control Systems & Stability Analysis](261206-TNEB-AE-EEE-Control_Systems.pdf) - \`Tags: TNEB, AE, EEE\`
+5. [Power Electronics & Drives](261206-TNEB-AE-EEE-Power_Electronics.pdf) - \`Tags: TNEB, AE, EEE\`
+6. [Thermodynamics & Heat Transfer](261206-TNEB-AE-Mech-Thermodynamics.pdf) - \`Tags: TNEB, AE, Mech\`
+7. [Fluid Mechanics & Hydraulic Machinery](261206-TNEB-AE-Mech-Fluid_Mechanics.pdf) - \`Tags: TNEB, AE, Mech\` [LOCKED]
+8. [Structural Analysis & Design](261206-TNEB-AE-Civil-Structural_Analysis.pdf) - \`Tags: TNEB, AE, Civil\`
+9. [Surveying & Transportation Engineering](261206-TNEB-AE-Civil-Surveying.pdf) - \`Tags: TNEB, AE, Civil\`
+10. [Engineering Mathematics & General Aptitude](261206-TNEB-AE-Common-Engg_Mathematics.pdf) - \`Tags: TNEB, AE\`
+
+## Combined Engg Services
+
+1. [Strength of Materials & Mechanics](261206-CES-AE-Civil-Strength_of_Materials.pdf) - \`Tags: AE, Civil\`
+2. [Soil Mechanics & Foundation Engineering](261206-CES-AE-Civil-Soil_Mechanics.pdf) - \`Tags: AE, Civil\` [LOCKED]
+3. [Environmental & Water Resources Engineering](261206-CES-AE-Civil-Environmental_Engg.pdf) - \`Tags: AE, Civil\`
+4. [Manufacturing Technology & Material Science](261206-CES-AE-Mech-Manufacturing_Tech.pdf) - \`Tags: AE, Mech\`
+5. [Theory of Machines & Machine Design](261206-CES-AE-Mech-Theory_of_Machines.pdf) - \`Tags: AE, Mech\`
+6. [IC Engines & Refrigeration Systems](261206-CES-AE-Mech-IC_Engines.pdf) - \`Tags: AE, Mech\`
+7. [Electromagnetic Fields & Wave Propagation](261206-CES-AE-EEE-Electromagnetic_Fields.pdf) - \`Tags: AE, EEE\`
+8. [Analog & Digital Electronics](261206-CES-AE-EEE-Digital_Electronics.pdf) - \`Tags: AE, EEE\`
+9. [Microprocessors, Microcontrollers & Embedded Systems](261206-CES-AE-EEE-Microprocessors.pdf) - \`Tags: AE, EEE\` [LOCKED]
+10. [Electrical & Electronic Measurements](261206-CES-AE-EEE-Measurements.pdf) - \`Tags: AE, EEE\`
+`;
+
+        // Application State
+        const state = {
+            rawMarkdown: DEFAULT_MARKDOWN,
+            exams: [],
+            allTags: [],
+            selectedExam: 'ALL', // 'ALL' or specific exam string
+            selectedTags: new Set(), // By default, all tags are selected
+            searchQuery: '',
+            notes: []
+        };
+
+        // DOM Elements
+        const els = {
+            searchInput: document.getElementById('searchInput'),
+            clearSearchBtn: document.getElementById('clearSearchBtn'),
+            examFilterContainer: document.getElementById('examFilterContainer'),
+            tagFilterContainer: document.getElementById('tagFilterContainer'),
+            selectAllTagsBtn: document.getElementById('selectAllTagsBtn'),
+            clearAllTagsBtn: document.getElementById('clearAllTagsBtn'),
+            resultsCountBadge: document.getElementById('resultsCountBadge'),
+            activeFilterSummary: document.getElementById('activeFilterSummary'),
+            notesGrid: document.getElementById('notesGrid'),
+            emptyState: document.getElementById('emptyState'),
+            resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+            sourceBadge: document.getElementById('sourceBadge'),
+            toastNotification: document.getElementById('toastNotification'),
+            toastTitle: document.getElementById('toastTitle'),
+            toastSubtitle: document.getElementById('toastSubtitle')
+        };
+
+        /**
+         * Parses YAML frontmatter and Markdown content into structured exams, tags, and note items.
+         */
+        function parseMarkdownData(mdText) {
+            const parsedExams = [];
+            const parsedTags = [];
+            const parsedNotes = [];
+
+            let bodyText = mdText;
+
+            // 1. Extract YAML frontmatter if present
+            const yamlMatch = mdText.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);
+            if (yamlMatch) {
+                const yamlContent = yamlMatch[1];
+                bodyText = mdText.slice(yamlMatch[0].length);
+
+                let currentKey = null;
+                yamlContent.split('\n').forEach(line => {
+                    const trimmed = line.trim();
+                    if (!trimmed || trimmed.startsWith('#')) return;
+
+                    if (trimmed.startsWith('exams:')) {
+                        currentKey = 'exams';
+                    } else if (trimmed.startsWith('tags:')) {
+                        currentKey = 'tags';
+                    } else if (trimmed.startsWith('-')) {
+                        const val = trimmed.replace(/^-\s*/, '').trim();
+                        if (val && currentKey === 'exams' && !parsedExams.includes(val)) {
+                            parsedExams.push(val);
+                        } else if (val && currentKey === 'tags' && !parsedTags.includes(val)) {
+                            parsedTags.push(val);
+                        }
+                    }
+                });
+            }
+
+            // 2. Parse Markdown headings (## Exam Name) and list items ([Title](file.pdf))
+            let currentExam = 'General';
+            const lines = bodyText.split('\n');
+
+            lines.forEach(line => {
+                const trimmed = line.trim();
+
+                // Detect Exam heading (## Exam Name)
+                const headingMatch = trimmed.match(/^##\s+(.+)$/);
+                if (headingMatch) {
+                    currentExam = headingMatch[1].trim();
+                    if (!parsedExams.includes(currentExam)) {
+                        parsedExams.push(currentExam);
+                    }
+                    return;
+                }
+
+                // Detect Markdown Link inside a list item: e.g. 1. [Title](filename.pdf)
+                const linkMatch = trimmed.match(/\[([^\]]+)\]\(([^)]+)\)/);
+                if (linkMatch) {
+                    const title = linkMatch[1].trim();
+                    const fileUrl = linkMatch[2].trim();
+
+                    // Extract tags explicitly written on the line (e.g., `Tags: TNEB, AE, EEE`)
+                    const noteTags = new Set();
+                    const inlineTagsMatch = trimmed.match(/Tags:\s*([^`]+)/i);
+                    if (inlineTagsMatch) {
+                        inlineTagsMatch[1].split(',').forEach(t => {
+                            const cleanTag = t.trim();
+                            if (cleanTag) {
+                                noteTags.add(cleanTag);
+                                if (!parsedTags.includes(cleanTag)) {
+                                    parsedTags.push(cleanTag);
+                                }
+                            }
+                        });
+                    }
+
+                    // Also automatically match any defined global tag present in filename or exam name
+                    const searchCorpus = `${fileUrl} ${title} ${currentExam}`.toLowerCase();
+                    parsedTags.forEach(tag => {
+                        // Match whole token boundaries around hyphens, underscores, dots, or spaces
+                        const escapedTag = tag.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                        const regex = new RegExp(`(^|[^a-z0-9])${escapedTag}([^a-z0-9]|$)`, 'i');
+                        if (regex.test(searchCorpus)) {
+                            noteTags.add(tag);
+                        }
+                    });
+
+                    // Check if document is marked as password protected ([LOCKED] or (Protected))
+                    const isLocked = /\[LOCKED\]|\(Protected\)|password\s*protected/i.test(trimmed);
+
+                    parsedNotes.push({
+                        id: `${currentExam}-${fileUrl}-${parsedNotes.length}`,
+                        title,
+                        fileUrl,
+                        exam: currentExam,
+                        tags: Array.from(noteTags),
+                        isLocked
+                    });
+                }
+            });
+
+            // Fallback defaults if none were found in frontmatter
+            state.exams = parsedExams.length ? parsedExams : ['TNEB-Assistant Engineer', 'Combined Engg Services'];
+            state.allTags = parsedTags.length ? parsedTags : ['EEE', 'Mech', 'Civil', 'AE', 'TNEB'];
+            state.notes = parsedNotes;
+
+            // Reset selectedExam if it no longer exists
+            if (state.selectedExam !== 'ALL' && !state.exams.includes(state.selectedExam)) {
+                state.selectedExam = 'ALL';
+            }
+
+            // By default, select ALL tags
+            state.selectedTags = new Set(state.allTags);
+        }
+
+        /**
+         * Renders the Exam filter tabs.
+         */
+        function renderExamFilters() {
+            const labelHtml = `<span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">Exam:</span>`;
+            const examsList = ['ALL', ...state.exams];
+
+            const buttonsHtml = examsList.map(exam => {
+                const isAll = exam === 'ALL';
+                const isActive = state.selectedExam === exam;
+                const displayLabel = isAll ? 'All Exams' : exam;
+
+                const activeClasses = 'bg-brand-600 text-white shadow-sm border-brand-600 font-semibold';
+                const inactiveClasses = 'bg-slate-50 text-slate-600 hover:bg-blue-50 hover:text-brand-700 border-slate-200 font-medium';
+
+                return `
+                    <button 
+                        type="button"
+                        data-exam="${exam}"
+                        class="exam-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm border transition ${isActive ? activeClasses : inactiveClasses}"
+                    >
+                        ${displayLabel}
+                    </button>
+                `;
+            }).join('');
+
+            els.examFilterContainer.innerHTML = labelHtml + buttonsHtml;
+
+            // Attach listeners
+            document.querySelectorAll('.exam-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.selectedExam = btn.getAttribute('data-exam');
+                    renderExamFilters();
+                    renderNotes();
+                });
+            });
+        }
+
+        /**
+         * Renders the interactive Tag toggle pills.
+         */
+        function renderTagFilters() {
+            const labelHtml = `
+                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1 flex items-center gap-1">
+                    <i data-lucide="tag" class="w-3.5 h-3.5 text-brand-500"></i>
+                    Tags:
+                </span>
+            `;
+
+            const tagsHtml = state.allTags.map(tag => {
+                const isSelected = state.selectedTags.has(tag);
+
+                const selectedStyle = 'bg-brand-600 text-white border-brand-600 shadow-sm';
+                const unselectedStyle = 'bg-white text-slate-500 border-slate-200 hover:border-brand-300 hover:text-brand-600';
+
+                return `
+                    <button 
+                        type="button"
+                        data-tag="${tag}"
+                        aria-pressed="${isSelected}"
+                        class="tag-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition select-none ${isSelected ? selectedStyle : unselectedStyle}"
+                    >
+                        <i data-lucide="${isSelected ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5 ${isSelected ? 'text-blue-200' : 'text-slate-400'}"></i>
+                        <span>${tag}</span>
+                    </button>
+                `;
+            }).join('');
+
+            els.tagFilterContainer.innerHTML = labelHtml + tagsHtml;
+            lucide.createIcons();
+
+            // Attach toggle listeners
+            document.querySelectorAll('.tag-toggle-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tag = btn.getAttribute('data-tag');
+                    if (state.selectedTags.has(tag)) {
+                        state.selectedTags.delete(tag);
+                    } else {
+                        state.selectedTags.add(tag);
+                    }
+                    renderTagFilters();
+                    renderNotes();
+                });
+            });
+        }
+
+        /**
+         * Returns distinct subtle blue/indigo/sky badge color classes per tag for clear visual scanning.
+         */
+        function getTagBadgeClasses(tag) {
+            const map = {
+                'EEE': 'bg-blue-50 text-blue-700 border-blue-200',
+                'Mech': 'bg-sky-50 text-sky-700 border-sky-200',
+                'Civil': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                'AE': 'bg-cyan-50 text-cyan-800 border-cyan-200',
+                'TNEB': 'bg-brand-100 text-brand-800 border-brand-200'
+            };
+            return map[tag] || 'bg-slate-100 text-slate-700 border-slate-200';
+        }
+
+        /**
+         * Filters and renders the matching study note cards.
+         */
+        function renderNotes() {
+            const query = state.searchQuery.trim().toLowerCase();
+
+            const filteredNotes = state.notes.filter(note => {
+                // 1. Exam Filter
+                if (state.selectedExam !== 'ALL' && note.exam !== state.selectedExam) {
+                    return false;
+                }
+
+                // 2. Tag Filter: If 0 tags are selected, show 0 notes. Otherwise note must match at least one selected tag.
+                if (state.selectedTags.size === 0) {
+                    return false;
+                }
+                const matchesTag = note.tags.some(tag => state.selectedTags.has(tag));
+                if (!matchesTag) {
+                    return false;
+                }
+
+                // 3. Search Query Filter (matches title, PDF code/filename, or exam)
+                if (query) {
+                    const haystack = `${note.title} ${note.fileUrl} ${note.exam} ${note.tags.join(' ')}`.toLowerCase();
+                    if (!haystack.includes(query)) {
+                        return false;
+                    }
+                }
+
+                return true;
+            });
+
+            // Update count & summary
+            els.resultsCountBadge.textContent = `${filteredNotes.length} ${filteredNotes.length === 1 ? 'Note' : 'Notes'}`;
+            
+            const examText = state.selectedExam === 'ALL' ? 'All Exams' : state.selectedExam;
+            const tagText = state.selectedTags.size === state.allTags.length 
+                ? 'All Tags' 
+                : state.selectedTags.size === 0 
+                    ? 'No Tags Selected' 
+                    : Array.from(state.selectedTags).join(', ');
+            els.activeFilterSummary.textContent = `Showing: ${examText} • Tags: ${tagText}`;
+
+            // Toggle empty state vs grid
+            if (filteredNotes.length === 0) {
+                els.notesGrid.innerHTML = '';
+                els.notesGrid.classList.add('hidden');
+                els.emptyState.classList.remove('hidden');
+                return;
+            }
+
+            els.emptyState.classList.add('hidden');
+            els.notesGrid.classList.remove('hidden');
+
+            // Render cards
+            els.notesGrid.innerHTML = filteredNotes.map(note => {
+                const tagBadges = note.tags.map(t => `
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold border ${getTagBadgeClasses(t)}">
+                        ${t}
+                    </span>
+                `).join('');
+
+                const accessBadge = note.isLocked
+                    ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md shrink-0" title="Password required to open this document">
+                           <i data-lucide="lock" class="w-3 h-3 text-amber-600"></i>
+                           <span>Password Protected</span>
+                       </span>`
+                    : `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md shrink-0" title="Open access - no password required">
+                           <i data-lucide="lock-open" class="w-3 h-3 text-emerald-600"></i>
+                           <span>Open Access</span>
+                       </span>`;
+
+                return `
+                    <article class="group bg-white rounded-2xl border border-blue-100 hover:border-brand-300 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between p-5">
+                        <div>
+                            <!-- Top Meta Row: Exam Badge & Access Lock Status -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg border border-brand-100">
+                                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-brand-600 shrink-0"></i>
+                                    <span class="truncate max-w-[175px]">${note.exam}</span>
+                                </span>
+                                ${accessBadge}
+                            </div>
+
+                            <!-- Note Title -->
+                            <h3 class="text-base font-bold text-slate-800 group-hover:text-brand-700 transition leading-snug mb-2">
+                                ${highlightMatch(note.title, query)}
+                            </h3>
+
+                            <!-- PDF Code / Filename Pill -->
+                            <div class="bg-slate-50 border border-slate-200/80 rounded-lg px-2.5 py-1.5 mb-4 flex items-center gap-1.5">
+                                <i data-lucide="hash" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                                <code class="text-[11px] font-mono text-slate-600 truncate select-all" title="${note.fileUrl}">
+                                    ${highlightMatch(note.fileUrl, query)}
+                                </code>
+                            </div>
+                        </div>
+
+                        <!-- Card Footer: Tags & Download Action -->
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-1.5">
+                                ${tagBadges}
+                            </div>
+
+                            <a 
+                                href="${note.fileUrl}" 
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                data-filename="${note.fileUrl}"
+                                data-title="${note.title}"
+                                data-locked="${note.isLocked}"
+                                class="pdf-action-link shrink-0 inline-flex items-center gap-1.5 ${note.isLocked ? 'bg-slate-700 hover:bg-slate-800' : 'bg-brand-600 hover:bg-brand-700'} text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-sm transition"
+                            >
+                                <i data-lucide="${note.isLocked ? 'lock' : 'lock-open'}" class="w-3.5 h-3.5"></i>
+                                <span>Open PDF</span>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+
+            // Attach friendly toast feedback when clicking PDF links
+            document.querySelectorAll('.pdf-action-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const filename = link.getAttribute('data-filename');
+                    const isLocked = link.getAttribute('data-locked') === 'true';
+                    if (isLocked) {
+                        showToast('Password Protected PDF', `${filename} • Email admin@skillstation.org for access`);
+                    } else {
+                        showToast('Opening Open-Access PDF', `${filename} (No password required)`);
+                    }
+                });
+            });
+        }
+
+        /**
+         * Safely highlights search matches inside titles and filenames.
+         */
+        function highlightMatch(text, query) {
+            if (!query) return escapeHtml(text);
+            const escapedText = escapeHtml(text);
+            const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`(${escapedQuery})`, 'gi');
+            return escapedText.replace(regex, '<mark class="bg-blue-200 text-brand-900 rounded px-0.5">$1</mark>');
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        let toastTimer = null;
+        function showToast(title, subtitle) {
+            els.toastTitle.textContent = title;
+            els.toastSubtitle.textContent = subtitle;
+            els.toastNotification.classList.remove('translate-y-24', 'opacity-0');
+            
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                els.toastNotification.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        /**
+         * Attempts to fetch ./tnpsc-notes.md if served over HTTP/HTTPS, falling back gracefully to embedded markdown.
+         */
+        async function tryLoadExternalMarkdown() {
+            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                try {
+                    const response = await fetch('./tnpsc-notes.md', { cache: 'no-store' });
+                    if (response.ok) {
+                        const text = await response.text();
+                        if (text && text.includes('[')) {
+                            state.rawMarkdown = text;
+                            parseMarkdownData(text);
+                            renderExamFilters();
+                            renderTagFilters();
+                            renderNotes();
+                            els.sourceBadge.innerHTML = `
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                Synced: ./tnpsc-notes.md
+                            `;
+                        }
+                    }
+                } catch (err) {
+                    // Fallback to embedded DEFAULT_MARKDOWN silently
+                }
+            }
+        }
+
+        // Event Listeners Setup
+        function initEvents() {
+            // Search input
+            els.searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                els.clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+                renderNotes();
+            });
+
+            els.clearSearchBtn.addEventListener('click', () => {
+                state.searchQuery = '';
+                els.searchInput.value = '';
+                els.clearSearchBtn.classList.add('hidden');
+                els.searchInput.focus();
+                renderNotes();
+            });
+
+            // Select All / Unselect All Tags
+            els.selectAllTagsBtn.addEventListener('click', () => {
+                state.selectedTags = new Set(state.allTags);
+                renderTagFilters();
+                renderNotes();
+            });
+
+            els.clearAllTagsBtn.addEventListener('click', () => {
+                state.selectedTags.clear();
+                renderTagFilters();
+                renderNotes();
+            });
+
+            // Reset All Filters button in Empty State
+            els.resetFiltersBtn.addEventListener('click', () => {
+                state.selectedExam = 'ALL';
+                state.selectedTags = new Set(state.allTags);
+                state.searchQuery = '';
+                els.searchInput.value = '';
+                els.clearSearchBtn.classList.add('hidden');
+                renderExamFilters();
+                renderTagFilters();
+                renderNotes();
+            });
+        }
+
+        // Bootstrap Application
+        document.addEventListener('DOMContentLoaded', () => {
+            parseMarkdownData(DEFAULT_MARKDOWN);
+            renderExamFilters();
+            renderTagFilters();
+            renderNotes();
+            initEvents();
+            lucide.createIcons();
+            tryLoadExternalMarkdown();
+        });
+    </script>
+</body>
+</html>
