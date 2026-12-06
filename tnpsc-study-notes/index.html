@@ -3,10 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TNPSC Engineering Study Notes Portal</title>
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>TNPSC Engineering Study Notes & TNEB AE Exam PDFs | SkillStation</title>
+    <meta name="title" content="TNPSC Engineering Study Notes & TNEB AE Exam PDFs | SkillStation">
+    <meta name="description" content="Download free and curated TNPSC Combined Engineering Services & TNEB Assistant Engineer (AE) study notes PDFs for EEE, Mechanical, and Civil Engineering. Order printed books and join online test series.">
+    <meta name="keywords" content="TNPSC Engineering Study Notes, TNEB AE Study Material, TNPSC Combined Engineering Services PDF, TNEB Assistant Engineer EEE Mech Civil Notes, SkillStation TNPSC Books, TNEB AE Online Test Series">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="author" content="SkillStation">
+    <link rel="canonical" href="https://skillstation.org/tnpsc-study-notes">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://skillstation.org/tnpsc-notes">
+    <meta property="og:title" content="TNPSC Engineering Study Notes & TNEB AE Exam PDFs">
+    <meta property="og:description" content="Browse, filter, and download curated engineering PDF notes for TNEB Assistant Engineer and TNPSC Combined Engineering Services exams.">
+    <meta property="og:site_name" content="SkillStation TNPSC Portal">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://skillstation.org/tnpsc-notes">
+    <meta property="twitter:title" content="TNPSC Engineering Study Notes & TNEB AE Exam PDFs">
+    <meta property="twitter:description" content="Browse, filter, and download curated engineering PDF notes for TNEB Assistant Engineer and TNPSC Combined Engineering Services exams.">
+
+    <!-- Structured Data (JSON-LD) for Educational Repository -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "TNPSC Engineering Exam Study Notes Portal",
+      "description": "Curated engineering PDF study materials, books, and online test series for TNEB Assistant Engineer (AE) and TNPSC Combined Engineering Services exams.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "SkillStation",
+        "url": "https://skillstation.org",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+91-7305959397",
+          "email": "admin@skillstation.org",
+          "contactType": "customer support"
+        }
+      }
+    }
+    </script>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -51,9 +97,83 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
+
+        /* Smooth Continuous Marquee Animation */
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        .marquee-track {
+            display: inline-flex;
+            align-items: center;
+            width: max-content;
+            animation: marqueeScroll 32s linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+        @keyframes marqueeScroll {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Announcement Marquee Bar -->
+    <div class="bg-amber-400 text-slate-950 border-b border-amber-500/40 py-2 text-xs sm:text-sm font-medium shadow-sm" role="region" aria-label="Important Announcements">
+        <div class="marquee-wrapper">
+            <div class="marquee-track">
+                <!-- Set 1 -->
+                <div class="inline-flex items-center px-4">
+                    <span class="inline-flex items-center gap-1.5">
+                        <i data-lucide="book-marked" class="w-4 h-4 text-brand-900 shrink-0"></i>
+                        <span>To get printed hard copy of the book - 
+                            <a href="https://skillstation.org/tnpsc-books" target="_blank" rel="noopener noreferrer" class="underline font-bold text-brand-950 hover:text-brand-700 transition">
+                                place order here
+                            </a>
+                        </span>
+                    </span>
+                    <span class="mx-6 text-amber-900 font-black select-none">&bull;</span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <i data-lucide="graduation-cap" class="w-4 h-4 text-brand-900 shrink-0"></i>
+                        <span>Online test series and courses are available for TNEB AE exam - 
+                            <a href="https://wa.me/917305959397?text=Hi%2C%20I%20would%20like%20details%20about%20TNEB%20AE%20online%20test%20series%20and%20courses." target="_blank" rel="noopener noreferrer" class="underline font-bold text-emerald-950 hover:text-emerald-800 transition">
+                                contact us for details
+                            </a>
+                        </span>
+                    </span>
+                    <span class="mx-6 text-amber-900 font-black select-none">&bull;</span>
+                </div>
+                <!-- Set 2 (Duplicate for seamless infinite loop) -->
+                <div class="inline-flex items-center px-4" aria-hidden="true">
+                    <span class="inline-flex items-center gap-1.5">
+                        <i data-lucide="book-marked" class="w-4 h-4 text-brand-900 shrink-0"></i>
+                        <span>To get printed hard copy of the book - 
+                            <a href="https://skillstation.org/tnpsc-books" target="_blank" rel="noopener noreferrer" class="underline font-bold text-brand-950 hover:text-brand-700 transition" tabindex="-1">
+                                place order here
+                            </a>
+                        </span>
+                    </span>
+                    <span class="mx-6 text-amber-900 font-black select-none">&bull;</span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <i data-lucide="graduation-cap" class="w-4 h-4 text-brand-900 shrink-0"></i>
+                        <span>Online test series and courses are available for TNEB AE exam - 
+                            <a href="https://wa.me/917305959397?text=Hi%2C%20I%20would%20like%20details%20about%20TNEB%20AE%20online%20test%20series%20and%20courses." target="_blank" rel="noopener noreferrer" class="underline font-bold text-emerald-950 hover:text-emerald-800 transition" tabindex="-1">
+                                contact us for details
+                            </a>
+                        </span>
+                    </span>
+                    <span class="mx-6 text-amber-900 font-black select-none">&bull;</span>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Top Navigation / Hero Header -->
     <header class="bg-gradient-to-r from-brand-900 via-brand-800 to-blue-700 text-white shadow-lg">
@@ -66,11 +186,11 @@
                         </span>
                         <span id="sourceBadge" class="bg-emerald-500/20 border border-emerald-400/30 text-emerald-100 text-xs font-medium px-2.5 py-0.5 rounded-full flex items-center gap-1">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                            Loaded: tnpsc-notes.md
+                            Updated Repository
                         </span>
                     </div>
                     <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-3">
-                        <i data-lucide="book-open-check" class="w-8 h-8 text-blue-300"></i>
+                        <i data-lucide="book-open-check" class="w-8 h-8 text-blue-300 shrink-0"></i>
                         TNPSC Engineering Exam Study Notes
                     </h1>
                     <p class="mt-1.5 text-blue-100 text-sm sm:text-base max-w-2xl">
@@ -97,12 +217,13 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         
         <!-- Search & Filter Control Card -->
-        <div class="bg-white rounded-2xl shadow-sm border border-blue-100 p-5 sm:p-6 mb-8">
+        <section aria-label="Search and Filter Study Notes" class="bg-white rounded-2xl shadow-sm border border-blue-100 p-5 sm:p-6 mb-8">
             <!-- Top Row: Search Bar & Exam Tabs -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center pb-5 border-b border-slate-100">
                 
                 <!-- Search Input -->
                 <div class="lg:col-span-5 relative">
+                    <label for="searchInput" class="sr-only">Search study notes by title or PDF code</label>
                     <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                         <i data-lucide="search" class="w-5 h-5 text-brand-500"></i>
                     </div>
@@ -112,7 +233,7 @@
                         placeholder="Search by note title or PDF code (e.g. Circuit, 261206)..." 
                         class="w-full pl-11 pr-10 py-2.5 bg-blue-50/50 border border-blue-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
                     >
-                    <button id="clearSearchBtn" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
+                    <button id="clearSearchBtn" aria-label="Clear search" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
                         <i data-lucide="x-circle" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -144,7 +265,7 @@
                     </button>
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- Results Status Bar -->
         <div class="flex flex-wrap items-center justify-between gap-2 mb-5 px-1">
@@ -160,9 +281,9 @@
         </div>
 
         <!-- Notes Grid Container -->
-        <div id="notesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <section aria-label="Study Notes List" id="notesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             <!-- Note cards dynamically rendered here -->
-        </div>
+        </section>
 
         <!-- Empty State (Hidden by default) -->
         <div id="emptyState" class="hidden bg-white rounded-2xl border border-blue-100 p-12 text-center my-4">
@@ -183,25 +304,98 @@
 
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-600">
             <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-brand-600"></span>
-                <span>TNPSC Engineering Study Portal &bull; Direct URL Sync (<code class="text-brand-700 font-semibold">tnpsc-notes.md</code>)</span>
+                <span class="font-medium text-slate-700">TNPSC Engineering Study Portal</span>
             </div>
-            <div class="flex items-center gap-2 bg-blue-50 border border-blue-200 text-brand-900 px-4 py-2 rounded-xl font-medium">
-                <i data-lucide="mail" class="w-4 h-4 text-brand-600 shrink-0"></i>
-                <span>
-                    To get full access, send email to 
-                    <a href="mailto:admin@skillstation.org" class="text-brand-700 font-bold underline hover:text-brand-900 transition">
-                        admin@skillstation.org
-                    </a>
-                </span>
+            <div class="flex flex-wrap items-center justify-center gap-3 bg-blue-50 border border-blue-200 text-brand-900 px-4 py-2.5 rounded-xl font-medium">
+                <span>To get full access, contact admin:</span>
+                <a href="mailto:admin@skillstation.org" class="inline-flex items-center gap-1.5 text-brand-700 font-bold underline hover:text-brand-900 transition">
+                    <i data-lucide="mail" class="w-4 h-4 text-brand-600 shrink-0"></i>
+                    <span>admin@skillstation.org</span>
+                </a>
+                <span class="text-blue-300">|</span>
+                <a href="https://wa.me/917305959397?text=Hi%2C%20can%20you%20help%20me%20with%20access%20for%20study%20notes" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-emerald-700 font-bold underline hover:text-emerald-900 transition">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                    <span>WhatsApp: +91 73059 59397</span>
+                </a>
             </div>
         </div>
     </footer>
 
+    <!-- Locked Document Access Popup Modal -->
+    <div id="lockedModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs transition-opacity" role="dialog" aria-modal="true" aria-labelledby="lockedModalTitle">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden transform transition-all">
+            <!-- Modal Header -->
+            <div class="bg-amber-50 border-b border-amber-100 px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="lock" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 id="lockedModalTitle" class="text-base font-bold text-slate-900">Protected Study Document</h3>
+                        <p class="text-xs text-amber-800 font-medium">Admin authorization required</p>
+                    </div>
+                </div>
+                <button id="closeLockedModalBtn" aria-label="Close modal" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-amber-100/60 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6">
+                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 mb-4">
+                    <p id="modalDocTitle" class="text-sm font-bold text-slate-800 mb-1">Document Title</p>
+                    <p id="modalDocFile" class="text-xs font-mono text-slate-500 truncate">filename.pdf</p>
+                </div>
+
+                <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                    This study note is password protected. Please <strong class="text-slate-800">contact admin for access</strong> via WhatsApp or Email below:
+                </p>
+
+                <div class="space-y-3">
+                    <!-- Direct WhatsApp Chat Button with Default Message -->
+                    <a 
+                        id="modalWhatsappBtn"
+                        href="https://wa.me/917305959397?text=Hi%2C%20can%20you%20help%20me%20with%20access%20for%20study%20notes"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full flex items-center justify-between bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3 rounded-xl font-semibold text-sm shadow-sm transition group"
+                    >
+                        <span class="flex items-center gap-2.5">
+                            <i data-lucide="message-circle" class="w-5 h-5 shrink-0"></i>
+                            <span>Chat on WhatsApp (+91 73059 59397)</span>
+                        </span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 opacity-80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                    </a>
+
+                    <!-- Email Admin Button -->
+                    <a 
+                        id="modalEmailBtn"
+                        href="mailto:admin@skillstation.org?subject=Request%20Access%20for%20TNPSC%20Study%20Notes&body=Hi%2C%20can%20you%20help%20me%20with%20access%20for%20study%20notes"
+                        class="w-full flex items-center justify-between bg-brand-50 hover:bg-brand-100 text-brand-900 border border-brand-200 px-4 py-3 rounded-xl font-semibold text-sm transition group"
+                    >
+                        <span class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-5 h-5 text-brand-600 shrink-0"></i>
+                            <span>Email: admin@skillstation.org</span>
+                        </span>
+                        <i data-lucide="external-link" class="w-4 h-4 text-brand-600"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="bg-slate-50 border-t border-slate-100 px-6 py-3 flex justify-end">
+                <button id="dismissLockedModalBtn" class="text-xs font-semibold text-slate-600 hover:text-slate-900 px-4 py-2 rounded-lg hover:bg-slate-200/70 transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Preview / Download Toast Notification -->
-    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-40 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 max-w-sm">
             <div id="toastIconBox" class="bg-brand-500/20 text-brand-400 p-2 rounded-lg shrink-0">
                 <i data-lucide="file-text" class="w-5 h-5"></i>
@@ -261,8 +455,8 @@ tags:
             rawMarkdown: DEFAULT_MARKDOWN,
             exams: [],
             allTags: [],
-            selectedExam: 'ALL', // 'ALL' or specific exam string
-            selectedTags: new Set(), // By default, all tags are selected
+            selectedExam: 'ALL',
+            selectedTags: new Set(),
             searchQuery: '',
             notes: []
         };
@@ -283,8 +477,43 @@ tags:
             sourceBadge: document.getElementById('sourceBadge'),
             toastNotification: document.getElementById('toastNotification'),
             toastTitle: document.getElementById('toastTitle'),
-            toastSubtitle: document.getElementById('toastSubtitle')
+            toastSubtitle: document.getElementById('toastSubtitle'),
+            lockedModal: document.getElementById('lockedModal'),
+            closeLockedModalBtn: document.getElementById('closeLockedModalBtn'),
+            dismissLockedModalBtn: document.getElementById('dismissLockedModalBtn'),
+            modalDocTitle: document.getElementById('modalDocTitle'),
+            modalDocFile: document.getElementById('modalDocFile'),
+            modalWhatsappBtn: document.getElementById('modalWhatsappBtn'),
+            modalEmailBtn: document.getElementById('modalEmailBtn')
         };
+
+        /**
+         * Opens the Locked Document Access Popup Modal with direct WhatsApp & Email links.
+         */
+        function openLockedModal(title, filename) {
+            els.modalDocTitle.textContent = title;
+            els.modalDocFile.textContent = filename;
+
+            const defaultWaMessage = 'Hi, can you help me with access for study notes';
+            const encodedWaMessage = encodeURIComponent(defaultWaMessage);
+            els.modalWhatsappBtn.href = `https://wa.me/917305959397?text=${encodedWaMessage}`;
+
+            const emailSubject = encodeURIComponent(`Access Request: ${title}`);
+            const emailBody = encodeURIComponent(`${defaultWaMessage} (${filename})`);
+            els.modalEmailBtn.href = `mailto:admin@skillstation.org?subject=${emailSubject}&body=${emailBody}`;
+
+            els.lockedModal.classList.remove('hidden');
+            els.lockedModal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        /**
+         * Closes the Locked Document Access Popup Modal.
+         */
+        function closeLockedModal() {
+            els.lockedModal.classList.add('hidden');
+            els.lockedModal.classList.remove('flex');
+        }
 
         /**
          * Parses YAML frontmatter and Markdown content into structured exams, tags, and note items.
@@ -363,7 +592,6 @@ tags:
                     // Also automatically match any defined global tag present in filename or exam name
                     const searchCorpus = `${fileUrl} ${title} ${currentExam}`.toLowerCase();
                     parsedTags.forEach(tag => {
-                        // Match whole token boundaries around hyphens, underscores, dots, or spaces
                         const escapedTag = tag.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
                         const regex = new RegExp(`(^|[^a-z0-9])${escapedTag}([^a-z0-9]|$)`, 'i');
                         if (regex.test(searchCorpus)) {
@@ -385,17 +613,14 @@ tags:
                 }
             });
 
-            // Fallback defaults if none were found in frontmatter
             state.exams = parsedExams.length ? parsedExams : ['TNEB-Assistant Engineer', 'Combined Engg Services'];
             state.allTags = parsedTags.length ? parsedTags : ['EEE', 'Mech', 'Civil', 'AE', 'TNEB'];
             state.notes = parsedNotes;
 
-            // Reset selectedExam if it no longer exists
             if (state.selectedExam !== 'ALL' && !state.exams.includes(state.selectedExam)) {
                 state.selectedExam = 'ALL';
             }
 
-            // By default, select ALL tags
             state.selectedTags = new Set(state.allTags);
         }
 
@@ -427,7 +652,6 @@ tags:
 
             els.examFilterContainer.innerHTML = labelHtml + buttonsHtml;
 
-            // Attach listeners
             document.querySelectorAll('.exam-filter-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     state.selectedExam = btn.getAttribute('data-exam');
@@ -470,7 +694,6 @@ tags:
             els.tagFilterContainer.innerHTML = labelHtml + tagsHtml;
             lucide.createIcons();
 
-            // Attach toggle listeners
             document.querySelectorAll('.tag-toggle-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const tag = btn.getAttribute('data-tag');
@@ -506,12 +729,10 @@ tags:
             const query = state.searchQuery.trim().toLowerCase();
 
             const filteredNotes = state.notes.filter(note => {
-                // 1. Exam Filter
                 if (state.selectedExam !== 'ALL' && note.exam !== state.selectedExam) {
                     return false;
                 }
 
-                // 2. Tag Filter: If 0 tags are selected, show 0 notes. Otherwise note must match at least one selected tag.
                 if (state.selectedTags.size === 0) {
                     return false;
                 }
@@ -520,7 +741,6 @@ tags:
                     return false;
                 }
 
-                // 3. Search Query Filter (matches title, PDF code/filename, or exam)
                 if (query) {
                     const haystack = `${note.title} ${note.fileUrl} ${note.exam} ${note.tags.join(' ')}`.toLowerCase();
                     if (!haystack.includes(query)) {
@@ -531,7 +751,6 @@ tags:
                 return true;
             });
 
-            // Update count & summary
             els.resultsCountBadge.textContent = `${filteredNotes.length} ${filteredNotes.length === 1 ? 'Note' : 'Notes'}`;
             
             const examText = state.selectedExam === 'ALL' ? 'All Exams' : state.selectedExam;
@@ -542,7 +761,6 @@ tags:
                     : Array.from(state.selectedTags).join(', ');
             els.activeFilterSummary.textContent = `Showing: ${examText} • Tags: ${tagText}`;
 
-            // Toggle empty state vs grid
             if (filteredNotes.length === 0) {
                 els.notesGrid.innerHTML = '';
                 els.notesGrid.classList.add('hidden');
@@ -553,7 +771,6 @@ tags:
             els.emptyState.classList.add('hidden');
             els.notesGrid.classList.remove('hidden');
 
-            // Render cards
             els.notesGrid.innerHTML = filteredNotes.map(note => {
                 const tagBadges = note.tags.map(t => `
                     <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold border ${getTagBadgeClasses(t)}">
@@ -571,14 +788,38 @@ tags:
                            <span>Open Access</span>
                        </span>`;
 
+                const actionButtonHtml = note.isLocked
+                    ? `<button 
+                           type="button"
+                           data-filename="${escapeHtml(note.fileUrl)}"
+                           data-title="${escapeHtml(note.title)}"
+                           data-locked="true"
+                           class="pdf-action-link locked-doc-trigger shrink-0 inline-flex items-center gap-1.5 bg-slate-700 hover:bg-slate-800 text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-sm transition cursor-pointer"
+                       >
+                           <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                           <span>Request Access</span>
+                       </button>`
+                    : `<a 
+                           href="${escapeHtml(note.fileUrl)}" 
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           data-filename="${escapeHtml(note.fileUrl)}"
+                           data-title="${escapeHtml(note.title)}"
+                           data-locked="false"
+                           class="pdf-action-link shrink-0 inline-flex items-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-sm transition"
+                       >
+                           <i data-lucide="lock-open" class="w-3.5 h-3.5"></i>
+                           <span>Open PDF</span>
+                       </a>`;
+
                 return `
-                    <article class="group bg-white rounded-2xl border border-blue-100 hover:border-brand-300 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between p-5">
+                    <article class="group bg-white rounded-2xl border border-blue-100 hover:border-brand-300 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between p-5 ${note.isLocked ? 'locked-card cursor-pointer' : ''}" data-filename="${escapeHtml(note.fileUrl)}" data-title="${escapeHtml(note.title)}" data-locked="${note.isLocked}">
                         <div>
                             <!-- Top Meta Row: Exam Badge & Access Lock Status -->
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg border border-brand-100">
                                     <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-brand-600 shrink-0"></i>
-                                    <span class="truncate max-w-[175px]">${note.exam}</span>
+                                    <span class="truncate max-w-[175px]">${escapeHtml(note.exam)}</span>
                                 </span>
                                 ${accessBadge}
                             </div>
@@ -591,30 +832,19 @@ tags:
                             <!-- PDF Code / Filename Pill -->
                             <div class="bg-slate-50 border border-slate-200/80 rounded-lg px-2.5 py-1.5 mb-4 flex items-center gap-1.5">
                                 <i data-lucide="hash" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-                                <code class="text-[11px] font-mono text-slate-600 truncate select-all" title="${note.fileUrl}">
+                                <code class="text-[11px] font-mono text-slate-600 truncate select-all" title="${escapeHtml(note.fileUrl)}">
                                     ${highlightMatch(note.fileUrl, query)}
                                 </code>
                             </div>
                         </div>
 
-                        <!-- Card Footer: Tags & Download Action -->
+                        <!-- Card Footer: Tags & Action -->
                         <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                             <div class="flex flex-wrap gap-1.5">
                                 ${tagBadges}
                             </div>
 
-                            <a 
-                                href="${note.fileUrl}" 
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                data-filename="${note.fileUrl}"
-                                data-title="${note.title}"
-                                data-locked="${note.isLocked}"
-                                class="pdf-action-link shrink-0 inline-flex items-center gap-1.5 ${note.isLocked ? 'bg-slate-700 hover:bg-slate-800' : 'bg-brand-600 hover:bg-brand-700'} text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-sm transition"
-                            >
-                                <i data-lucide="${note.isLocked ? 'lock' : 'lock-open'}" class="w-3.5 h-3.5"></i>
-                                <span>Open PDF</span>
-                            </a>
+                            ${actionButtonHtml}
                         </div>
                     </article>
                 `;
@@ -622,16 +852,21 @@ tags:
 
             lucide.createIcons();
 
-            // Attach friendly toast feedback when clicking PDF links
-            document.querySelectorAll('.pdf-action-link').forEach(link => {
-                link.addEventListener('click', (e) => {
+            // Handle clicks on locked cards or buttons -> show access popup modal
+            document.querySelectorAll('.locked-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const title = card.getAttribute('data-title');
+                    const filename = card.getAttribute('data-filename');
+                    openLockedModal(title, filename);
+                });
+            });
+
+            // Handle clicks on open-access PDF links
+            document.querySelectorAll('.pdf-action-link[data-locked="false"]').forEach(link => {
+                link.addEventListener('click', () => {
                     const filename = link.getAttribute('data-filename');
-                    const isLocked = link.getAttribute('data-locked') === 'true';
-                    if (isLocked) {
-                        showToast('Password Protected PDF', `${filename} • Email admin@skillstation.org for access`);
-                    } else {
-                        showToast('Opening Open-Access PDF', `${filename} (No password required)`);
-                    }
+                    showToast('Opening Open-Access PDF', `${filename} (No password required)`);
                 });
             });
         }
@@ -680,10 +915,6 @@ tags:
                             renderExamFilters();
                             renderTagFilters();
                             renderNotes();
-                            els.sourceBadge.innerHTML = `
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                Synced: ./tnpsc-notes.md
-                            `;
                         }
                     }
                 } catch (err) {
@@ -694,7 +925,6 @@ tags:
 
         // Event Listeners Setup
         function initEvents() {
-            // Search input
             els.searchInput.addEventListener('input', (e) => {
                 state.searchQuery = e.target.value;
                 els.clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
@@ -709,7 +939,6 @@ tags:
                 renderNotes();
             });
 
-            // Select All / Unselect All Tags
             els.selectAllTagsBtn.addEventListener('click', () => {
                 state.selectedTags = new Set(state.allTags);
                 renderTagFilters();
@@ -722,7 +951,6 @@ tags:
                 renderNotes();
             });
 
-            // Reset All Filters button in Empty State
             els.resetFiltersBtn.addEventListener('click', () => {
                 state.selectedExam = 'ALL';
                 state.selectedTags = new Set(state.allTags);
@@ -732,6 +960,20 @@ tags:
                 renderExamFilters();
                 renderTagFilters();
                 renderNotes();
+            });
+
+            // Modal Close Handlers
+            els.closeLockedModalBtn.addEventListener('click', closeLockedModal);
+            els.dismissLockedModalBtn.addEventListener('click', closeLockedModal);
+            els.lockedModal.addEventListener('click', (e) => {
+                if (e.target === els.lockedModal) {
+                    closeLockedModal();
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !els.lockedModal.classList.contains('hidden')) {
+                    closeLockedModal();
+                }
             });
         }
 
