@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Station Academy | TNPSC & TNEB-AE Course Enquiry (Batch 01A)</title>
+    <!-- Blue theme favicon for browser tabs -->
+    <link rel="icon" type="image/png" href="https://skillstation.org/assets/ss-logo-50p-blue.png">
+    <link rel="shortcut icon" type="image/png" href="https://skillstation.org/assets/ss-logo-50p-blue.png">
+    <link rel="apple-touch-icon" href="https://skillstation.org/assets/ss-logo-50p-blue.png">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-600 selection:text-white">
+
+    <!-- Top Navigation / Header -->
+    <header class="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+            <!-- Academy Brand Logo & Name -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center shadow-inner p-1.5">
+                    <img src="https://skillstation.org/assets/ss-logo-50p-white.png" alt="Skill Station Academy Logo" class="w-full h-full object-contain">
+                </div>
+                <div>
+                    <span class="text-lg sm:text-xl font-bold tracking-tight block leading-none">Skill Station Academy</span>
+                    <span class="text-xs text-brand-200 font-medium">Committed to Excellence</span>
+                </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold tracking-wide text-brand-100">
+                BATCH 01A ADMISSIONS
+            </span>
+        </div>
+    </header>
+
+    <!-- Hero Banner Sub-strip -->
+    <div class="bg-brand-800 text-brand-100 border-t border-brand-700/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 text-center">
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-brand-700/80 border border-brand-500/40 text-xs font-semibold uppercase tracking-wider text-brand-200">
+                    TNPSC &amp; TNEB-AE Competitive Exam Training
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-xs font-semibold text-amber-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+                    Classes starting from 8th Dec onwards
+                </span>
+            </div>
+            <h1 id="formTitle" class="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                TNPSC / TNEB-AE Course Enquiry — Batch 01A
+            </h1>
+            <p id="formSubtitle" class="mt-2.5 text-sm sm:text-base text-brand-200 max-w-2xl mx-auto leading-relaxed">
+                Designed for engineering graduates and working professionals aiming to crack TNPSC &amp; TNEB-AE government examinations. <strong class="text-white font-semibold">Classes starting from 8th Dec onwards</strong> — share your profile below to receive batch schedules, syllabus details, and counselling.
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Form Container -->
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 sm:px-6 -mt-6 mb-12">
+        <div class="bg-white rounded-2xl shadow-xl shadow-brand-950/5 border border-slate-200/80 overflow-hidden">
+
+            <!-- Status Alert Box -->
+            <div id="statusAlert" class="hidden mx-6 sm:mx-8 mt-6 p-4 rounded-xl border text-sm transition-all" role="alert">
+                <div class="flex items-start gap-3">
+                    <div id="statusIcon" class="shrink-0 mt-0.5"></div>
+                    <div class="flex-1">
+                        <h3 id="statusTitle" class="font-semibold"></h3>
+                        <p id="statusMessage" class="mt-1 text-xs sm:text-sm opacity-90"></p>
+                    </div>
+                    <button type="button" onclick="hideStatusAlert()" class="text-current opacity-60 hover:opacity-100 p-1 rounded-lg cursor-pointer" aria-label="Close message">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Enquiry Form -->
+            <form id="enquiryForm" class="p-6 sm:p-8 space-y-6" novalidate>
+
+                <!-- Row 1: Full Name & Current Status -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="fullName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Candidate Full Name <span class="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            required
+                            placeholder="e.g., Karthik Subramanian"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-fullName">Please enter your full name.</p>
+                    </div>
+
+                    <div>
+                        <label for="currentStatus" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Current Status <span class="text-red-500">*</span>
+                        </label>
+                        <select
+                            id="currentStatus"
+                            name="currentStatus"
+                            required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                            <option value="" disabled selected>Select current status...</option>
+                            <option value="College Student (Final / Pre-Final Year)">College Student (Final / Pre-Final Year)</option>
+                            <option value="Engineering Graduate (Full-time Aspirant)">Engineering Graduate (Full-time Aspirant)</option>
+                            <option value="Working Professional">Working Professional</option>
+                        </select>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-currentStatus">Please select your current status.</p>
+                    </div>
+                </div>
+
+                <!-- Row 2: Department & Year of Passed Out -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="department" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Engineering Department <span class="text-red-500">*</span>
+                        </label>
+                        <select
+                            id="department"
+                            name="department"
+                            required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                            <option value="" disabled selected>Select department...</option>
+                            <option value="EEE">EEE (Electrical &amp; Electronics Engineering)</option>
+                            <option value="MECH">MECH (Mechanical Engineering)</option>
+                            <option value="CIVIL">CIVIL (Civil Engineering)</option>
+                            <option value="ECE">ECE (Electronics &amp; Communication Engineering)</option>
+                            <option value="Other">Other Engineering Discipline</option>
+                        </select>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-department">Please select your engineering department.</p>
+                    </div>
+
+                    <div>
+                        <label for="passedOutYear" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Year of Passed Out <span class="text-red-500">*</span>
+                        </label>
+                        <select
+                            id="passedOutYear"
+                            name="passedOutYear"
+                            required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                            <option value="" disabled selected>Select year...</option>
+                            <option value="2028 (Pursuing)">2028 (Pursuing)</option>
+                            <option value="2027 (Pursuing)">2027 (Pursuing)</option>
+                            <option value="2026">2026</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                            <option value="2019">2019</option>
+                            <option value="2018">2018</option>
+                            <option value="2017">2017</option>
+                            <option value="2016">2016</option>
+                            <option value="2015">2015</option>
+                            <option value="2014">2014</option>
+                            <option value="2013">2013</option>
+                            <option value="2012 or Earlier">2012 or Earlier</option>
+                        </select>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-passedOutYear">Please select your graduation / passed out year.</p>
+                    </div>
+                </div>
+
+                <!-- Row 3: Target Exam & Earlier Attempt -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="targetExam" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Exam Preparing For <span class="text-red-500">*</span>
+                        </label>
+                        <select
+                            id="targetExam"
+                            name="targetExam"
+                            required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                            <option value="" disabled selected>Select target exam...</option>
+                            <option value="TNEB - AE (Assistant Engineer)">TNEB - AE (Assistant Engineer)</option>
+                            <option value="TNEB - TA (Technical Assistant)">TNEB - TA (Technical Assistant)</option>
+                            <option value="TNPSC Combined Engineering Services (CESE)">TNPSC Combined Engineering Services (CESE)</option>
+                            <option value="Both TNEB-AE & TNPSC CESE">Both TNEB-AE &amp; TNPSC CESE</option>
+                            <option value="Other State / Central Govt Engineering Exams">Other Govt Engineering Exams (SSC JE / TRB / RRB)</option>
+                        </select>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-targetExam">Please select the exam you are preparing for.</p>
+                    </div>
+
+                    <div>
+                        <label for="earlierAttempt" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Earlier Appeared for TNPSC / TNEB-AE? <span class="text-red-500">*</span>
+                        </label>
+                        <select
+                            id="earlierAttempt"
+                            name="earlierAttempt"
+                            required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                            <option value="" disabled selected>Select an option...</option>
+                            <option value="No - First Time Aspirant">No — First-time aspirant</option>
+                            <option value="Yes - Appeared for TNEB-AE">Yes — Appeared for TNEB-AE</option>
+                            <option value="Yes - Appeared for TNPSC">Yes — Appeared for TNPSC</option>
+                            <option value="Yes - Appeared for Both">Yes — Appeared for both TNPSC &amp; TNEB-AE</option>
+                        </select>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-earlierAttempt">Please let us know if you have appeared earlier.</p>
+                    </div>
+                </div>
+
+                <!-- Row 4: What are you looking for (Multiple Checkboxes) + Free Demo Checkbox -->
+                <div id="lookingForContainer" class="bg-slate-50/80 p-4 sm:p-5 rounded-xl border border-slate-200/80 space-y-3.5">
+                    <div>
+                        <span class="block text-sm font-semibold text-slate-700 mb-1">
+                            What are you looking for? <span class="text-red-500">*</span>
+                        </span>
+                        <p class="text-xs text-slate-500 mb-3">Select one or more options that match your preference:</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:border-brand-400 transition cursor-pointer select-none">
+                                <input
+                                    type="checkbox"
+                                    name="lookingForOption"
+                                    value="Offline Class"
+                                    class="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
+                                >
+                                <span class="text-sm font-medium text-slate-800 leading-snug">Offline Class</span>
+                            </label>
+
+                            <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:border-brand-400 transition cursor-pointer select-none">
+                                <input
+                                    type="checkbox"
+                                    name="lookingForOption"
+                                    value="Live Online Class (with recordings of video)"
+                                    class="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
+                                >
+                                <span class="text-sm font-medium text-slate-800 leading-snug">Live Online Class <span class="block text-xs font-normal text-slate-500">(with recordings of video)</span></span>
+                            </label>
+
+                            <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:border-brand-400 transition cursor-pointer select-none">
+                                <input
+                                    type="checkbox"
+                                    name="lookingForOption"
+                                    value="Self-paced Online Course (pre-recorded class)"
+                                    class="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
+                                >
+                                <span class="text-sm font-medium text-slate-800 leading-snug">Self-paced Online Course <span class="block text-xs font-normal text-slate-500">(pre-recorded class)</span></span>
+                            </label>
+
+                            <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:border-brand-400 transition cursor-pointer select-none">
+                                <input
+                                    type="checkbox"
+                                    name="lookingForOption"
+                                    value="Test Series"
+                                    class="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
+                                >
+                                <span class="text-sm font-medium text-slate-800 leading-snug">Test Series</span>
+                            </label>
+                        </div>
+                        <p class="mt-1.5 text-xs text-red-600 hidden" id="err-lookingFor">Please select at least one option.</p>
+                    </div>
+
+                    <!-- Interested in Free Demo Checkbox right below -->
+                    <div class="border-t border-slate-200/80 pt-3 flex items-center gap-2.5">
+                        <input
+                            type="checkbox"
+                            id="freeDemo"
+                            name="freeDemo"
+                            class="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
+                        >
+                        <label for="freeDemo" class="text-sm font-medium text-slate-700 cursor-pointer select-none">
+                            I am interested in attending a <span class="text-brand-700 font-semibold">Free Demo Class</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Row 5: Email & Phone Number -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Email Address <span class="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            placeholder="name@example.com"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-email">Please enter a valid email address.</p>
+                    </div>
+
+                    <div>
+                        <label for="phone" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Phone / WhatsApp Number <span class="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            required
+                            placeholder="e.g., +91 98765 43210"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-phone">Please enter a valid phone number.</p>
+                    </div>
+                </div>
+
+                <!-- Row 6: Current Location in Tamil Nadu & How did you know about us -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="locationTN" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Current Location in Tamil Nadu <span class="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="locationTN"
+                            name="locationTN"
+                            required
+                            list="tnDistricts"
+                            placeholder="e.g., Chennai, Coimbatore, Madurai..."
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                        <datalist id="tnDistricts">
+                            <option value="Chennai">
+                            <option value="Coimbatore">
+                            <option value="Madurai">
+                            <option value="Tiruchirappalli">
+                            <option value="Salem">
+                            <option value="Tirunelveli">
+                            <option value="Tiruppur">
+                            <option value="Erode">
+                            <option value="Vellore">
+                            <option value="Thoothukudi">
+                            <option value="Thanjavur">
+                            <option value="Dindigul">
+                            <option value="Kancheepuram">
+                            <option value="Chengalpattu">
+                            <option value="Tiruvallur">
+                            <option value="Nagercoil / Kanyakumari">
+                            <option value="Karur">
+                            <option value="Namakkal">
+                            <option value="Hosur / Krishnagiri">
+                            <option value="Cuddalore">
+                            <option value="Outside Tamil Nadu">
+                        </datalist>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-locationTN">Please enter your current city / district in Tamil Nadu.</p>
+                    </div>
+
+                    <div>
+                        <label for="referralSource" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            How did you know about us? <span class="text-red-500">*</span>
+                        </label>
+                        <select
+                            id="referralSource"
+                            name="referralSource"
+                            required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                            <option value="" disabled selected>Select source...</option>
+                            <option value="YouTube">YouTube</option>
+                            <option value="Instagram / Facebook">Instagram / Facebook</option>
+                            <option value="Telegram / WhatsApp Group">Telegram / WhatsApp Group</option>
+                            <option value="Friend / Alumni Referral">Friend / Alumni Referral</option>
+                            <option value="Google Search">Google Search</option>
+                            <option value="College Seminar / Workshop">College Seminar / Workshop</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-referralSource">Please tell us how you heard about us.</p>
+                    </div>
+                </div>
+
+                <!-- Row 7: Planning to Join & Preferred Communication Mode -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="joinTimeline" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            When are you planning to join? <span class="text-red-500">*</span>
+                        </label>
+                        <select
+                            id="joinTimeline"
+                            name="joinTimeline"
+                            required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                            <option value="" disabled selected>Select timeline...</option>
+                            <option value="Immediately (Batch 01 - 8th Dec)">Immediately (Batch 01 — 8th Dec)</option>
+                            <option value="Within a month">Within a month</option>
+                            <option value="Not sure">Not sure</option>
+                            <option value="Just enquiring">Just enquiring</option>
+                        </select>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-joinTimeline">Please select when you plan to join.</p>
+                    </div>
+
+                    <div>
+                        <label for="commMode" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Preferred Communication Mode <span class="text-red-500">*</span>
+                        </label>
+                        <select
+                            id="commMode"
+                            name="commMode"
+                            required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                            <option value="" disabled selected>Select preferred mode...</option>
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="Call">Call</option>
+                            <option value="Email">Email</option>
+                        </select>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-commMode">Please select a preferred communication mode.</p>
+                    </div>
+                </div>
+
+                <!-- Optional Message / Notes (Default Message Box) -->
+                <div>
+                    <label for="notes" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        Message / Preferred Batch Timing <span class="text-slate-400 font-normal">(Optional)</span>
+                    </label>
+                    <textarea
+                        id="notes"
+                        name="notes"
+                        rows="3"
+                        placeholder="Mention preferred batch (Weekday / Weekend / Evening for working professionals) or any specific questions..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition resize-y"
+                    ></textarea>
+                </div>
+
+                <!-- Consent Checkboxes -->
+                <div class="space-y-3 pt-1">
+                    <!-- Academic Counsellor Contact Consent -->
+                    <div>
+                        <div class="flex items-start gap-2.5">
+                            <input
+                                type="checkbox"
+                                id="counsellorConsent"
+                                name="counsellorConsent"
+                                required
+                                class="mt-1 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
+                            >
+                            <label for="counsellorConsent" class="text-xs sm:text-sm text-slate-600 leading-snug cursor-pointer">
+                                I consent to be contacted by an Academic Counsellor from Skill Station Academy via my preferred communication mode regarding the TNPSC / TNEB-AE course. <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-counsellorConsent">Please provide consent for our academic counsellor to contact you.</p>
+                    </div>
+
+                    <!-- Terms and Conditions Checkbox -->
+                    <div>
+                        <div class="flex items-start gap-2.5">
+                            <input
+                                type="checkbox"
+                                id="termsConsent"
+                                name="termsConsent"
+                                required
+                                class="mt-1 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
+                            >
+                            <label for="termsConsent" class="text-xs sm:text-sm text-slate-600 leading-snug cursor-pointer">
+                                I have read and agree to the <a href="https://skillstation.org/docs/data-consent.html" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:text-brand-800 font-semibold underline underline-offset-2">Terms and Conditions</a>. <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-termsConsent">You must read and agree to the Terms and Conditions to submit.</p>
+                    </div>
+                </div>
+
+                <!-- Single Submit Button -->
+                <div class="pt-2">
+                    <button
+                        type="submit"
+                        id="submitBtn"
+                        class="w-full py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white font-semibold text-sm sm:text-base shadow-lg shadow-brand-600/25 hover:shadow-brand-700/30 focus:outline-none focus:ring-4 focus:ring-brand-500/30 transition flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                        <span id="btnText">Submit Batch 01A Enquiry</span>
+                        <svg id="btnArrow" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                        <!-- Loading Spinner -->
+                        <svg id="btnSpinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Privacy / Reassurance Footer Note -->
+                <p class="text-center text-xs text-slate-400">
+                    Your details are securely recorded for admission counselling at Skill Station Academy. We never share your information with third parties.
+                </p>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-center text-xs text-slate-500">
+            <p>&copy; <span id="currentYear"></span> Skill Station Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // =========================================================================
+        // CONFIGURATION (SAME WEB APP & SHEET, BATCH 01 PARAMETER)
+        // =========================================================================
+        const SCRIPT_URL = 'https://script.google.com/a/macros/skillstation.org/s/AKfycbxwYB4mwl22wQXmtNud-YCJngBIrOk9m1tmzUfqNtgTY_O-Jh2geoxWNtlltami5hmWxQ/exec';
+        const BATCH_CODE = 'batch01A';
+
+        // Set footer year dynamically
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const form = document.getElementById('enquiryForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnArrow = document.getElementById('btnArrow');
+        const btnSpinner = document.getElementById('btnSpinner');
+
+        /**
+         * Helper to retrieve selected "What are you looking for?" checkboxes
+         */
+        function getSelectedLookingFor() {
+            const checked = Array.from(document.querySelectorAll('input[name="lookingForOption"]:checked'));
+            return checked.map(cb => cb.value);
+        }
+
+        /**
+         * Validates required fields and highlights errors cleanly
+         */
+        function validateForm() {
+            let isValid = true;
+
+            const fields = [
+                { id: 'fullName', check: (val) => val.trim().length >= 2 },
+                { id: 'currentStatus', check: (val) => val.trim() !== '' },
+                { id: 'department', check: (val) => val.trim() !== '' },
+                { id: 'passedOutYear', check: (val) => val.trim() !== '' },
+                { id: 'targetExam', check: (val) => val.trim() !== '' },
+                { id: 'earlierAttempt', check: (val) => val.trim() !== '' },
+                { id: 'email', check: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim()) },
+                { id: 'phone', check: (val) => val.replace(/\D/g, '').length >= 7 },
+                { id: 'locationTN', check: (val) => val.trim().length >= 2 },
+                { id: 'referralSource', check: (val) => val.trim() !== '' },
+                { id: 'joinTimeline', check: (val) => val.trim() !== '' },
+                { id: 'commMode', check: (val) => val.trim() !== '' }
+            ];
+
+            fields.forEach(({ id, check }) => {
+                const input = document.getElementById(id);
+                const errEl = document.getElementById(`err-${id}`);
+                if (!check(input.value)) {
+                    isValid = false;
+                    input.classList.add('border-red-500', 'focus:ring-red-500', 'focus:border-red-500');
+                    input.classList.remove('border-slate-300');
+                    errEl.classList.remove('hidden');
+                } else {
+                    input.classList.remove('border-red-500', 'focus:ring-red-500', 'focus:border-red-500');
+                    input.classList.add('border-slate-300');
+                    errEl.classList.add('hidden');
+                }
+            });
+
+            // Validate multi-select checkboxes for "What are you looking for?"
+            const lookingForContainer = document.getElementById('lookingForContainer');
+            const lookingForErr = document.getElementById('err-lookingFor');
+            if (getSelectedLookingFor().length === 0) {
+                isValid = false;
+                lookingForContainer.classList.add('border-red-500');
+                lookingForContainer.classList.remove('border-slate-200/80');
+                lookingForErr.classList.remove('hidden');
+            } else {
+                lookingForContainer.classList.remove('border-red-500');
+                lookingForContainer.classList.add('border-slate-200/80');
+                lookingForErr.classList.add('hidden');
+            }
+
+            // Validate Academic Counsellor Consent checkbox
+            const counsellorCheckbox = document.getElementById('counsellorConsent');
+            const counsellorErr = document.getElementById('err-counsellorConsent');
+            if (!counsellorCheckbox.checked) {
+                isValid = false;
+                counsellorErr.classList.remove('hidden');
+            } else {
+                counsellorErr.classList.add('hidden');
+            }
+
+            // Validate Terms & Conditions checkbox
+            const termsCheckbox = document.getElementById('termsConsent');
+            const termsErr = document.getElementById('err-termsConsent');
+            if (!termsCheckbox.checked) {
+                isValid = false;
+                termsErr.classList.remove('hidden');
+            } else {
+                termsErr.classList.add('hidden');
+            }
+
+            return isValid;
+        }
+
+        /**
+         * Toggles button loading state during network submission
+         */
+        function setLoading(isLoading) {
+            submitBtn.disabled = isLoading;
+            if (isLoading) {
+                btnText.textContent = 'Submitting Enquiry...';
+                btnArrow.classList.add('hidden');
+                btnSpinner.classList.remove('hidden');
+            } else {
+                btnText.textContent = 'Submit Batch 01A Enquiry';
+                btnArrow.classList.remove('hidden');
+                btnSpinner.classList.add('hidden');
+            }
+        }
+
+        /**
+         * Displays an accessible status banner inside the card
+         */
+        function showStatusAlert(type, title, message) {
+            const box = document.getElementById('statusAlert');
+            const icon = document.getElementById('statusIcon');
+            const titleEl = document.getElementById('statusTitle');
+            const msgEl = document.getElementById('statusMessage');
+
+            box.className = 'mx-6 sm:mx-8 mt-6 p-4 rounded-xl border text-sm transition-all';
+
+            if (type === 'success') {
+                box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+                icon.innerHTML = `<svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+            } else {
+                box.classList.add('bg-red-50', 'border-red-200', 'text-red-900');
+                icon.innerHTML = `<svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+            }
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function hideStatusAlert() {
+            document.getElementById('statusAlert').classList.add('hidden');
+        }
+
+        /**
+         * Handles form submission to Google Apps Script (Same Web App & Sheet)
+         */
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            hideStatusAlert();
+
+            if (!validateForm()) {
+                return;
+            }
+
+            const targetExamVal = document.getElementById('targetExam').value;
+            const currentStatusVal = document.getElementById('currentStatus').value;
+            const lookingForJoined = getSelectedLookingFor().join(', ');
+
+            const payload = {
+                batch: BATCH_CODE,
+                fullName: document.getElementById('fullName').value.trim(),
+                currentStatus: currentStatusVal,
+                educationLevel: currentStatusVal, // Retained key for backward compatibility with existing sheet columns
+                department: document.getElementById('department').value,
+                passedOutYear: document.getElementById('passedOutYear').value,
+                targetExam: targetExamVal,
+                course: `TNPSC / TNEB-AE (${targetExamVal}) - ${BATCH_CODE}`, // Retained key for existing sheet compatibility
+                earlierAttempt: document.getElementById('earlierAttempt').value,
+                lookingFor: lookingForJoined,
+                freeDemo: document.getElementById('freeDemo').checked ? 'Yes' : 'No',
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                locationTN: document.getElementById('locationTN').value.trim(),
+                referralSource: document.getElementById('referralSource').value,
+                joinTimeline: document.getElementById('joinTimeline').value,
+                commMode: document.getElementById('commMode').value,
+                counsellorConsent: document.getElementById('counsellorConsent').checked ? 'Yes' : 'No',
+                termsAccepted: document.getElementById('termsConsent').checked ? 'Yes' : 'No',
+                notes: document.getElementById('notes').value.trim() || 'N/A'
+            };
+
+            setLoading(true);
+
+            try {
+                // Live POST request to the same Google Apps Script Web App
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                showStatusAlert(
+                    'success',
+                    'Batch 01A Enquiry Submitted Successfully!',
+                    `Thank you, ${payload.fullName}! Your enquiry for ${payload.targetExam} (${BATCH_CODE}) has been recorded. Our academic counsellor will reach out to you via ${payload.commMode}.`
+                );
+                form.reset();
+
+            } catch (error) {
+                console.error('Submission error:', error);
+                showStatusAlert(
+                    'error',
+                    'Submission Failed',
+                    'We could not connect to the server. Please check your internet connection and try again.'
+                );
+            } finally {
+                setLoading(false);
+            }
+        });
+    </script>
+</body>
+</html>
