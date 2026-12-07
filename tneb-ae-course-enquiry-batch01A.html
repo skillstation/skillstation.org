@@ -529,9 +529,9 @@
     <!-- JavaScript Logic -->
     <script>
         // =========================================================================
-        // CONFIGURATION (SAME WEB APP & SHEET, BATCH 01 PARAMETER)
+        // CONFIGURATION (NEW DEPLOYMENT WEB APP URL & BATCH PARAMETER)
         // =========================================================================
-        const SCRIPT_URL = 'https://script.google.com/a/macros/skillstation.org/s/AKfycbxwYB4mwl22wQXmtNud-YCJngBIrOk9m1tmzUfqNtgTY_O-Jh2geoxWNtlltami5hmWxQ/exec';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbySZQ03AcAhlzpPKHUt2lUtWI-jMjk9IgcDjuTrhLkWpi8rJwwMBmZgbvt94ZKc_y777A/exec';
         const BATCH_CODE = 'batch01A';
 
         // Set footer year dynamically
@@ -670,7 +670,7 @@
         }
 
         /**
-         * Handles form submission to Google Apps Script (Same Web App & Sheet)
+         * Handles form submission to Google Apps Script
          */
         form.addEventListener('submit', async function (e) {
             e.preventDefault();
@@ -688,11 +688,11 @@
                 batch: BATCH_CODE,
                 fullName: document.getElementById('fullName').value.trim(),
                 currentStatus: currentStatusVal,
-                educationLevel: currentStatusVal, // Retained key for backward compatibility with existing sheet columns
+                educationLevel: currentStatusVal,
                 department: document.getElementById('department').value,
                 passedOutYear: document.getElementById('passedOutYear').value,
                 targetExam: targetExamVal,
-                course: `TNPSC / TNEB-AE (${targetExamVal}) - ${BATCH_CODE}`, // Retained key for existing sheet compatibility
+                course: `TNPSC / TNEB-AE (${targetExamVal}) - ${BATCH_CODE}`,
                 earlierAttempt: document.getElementById('earlierAttempt').value,
                 lookingFor: lookingForJoined,
                 freeDemo: document.getElementById('freeDemo').checked ? 'Yes' : 'No',
@@ -710,7 +710,7 @@
             setLoading(true);
 
             try {
-                // Live POST request to the same Google Apps Script Web App
+                // Live POST request to the updated Google Apps Script Web App
                 await fetch(SCRIPT_URL, {
                     method: 'POST',
                     mode: 'no-cors',
