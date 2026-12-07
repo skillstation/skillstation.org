@@ -531,7 +531,7 @@
       // ============================================================
       // CONFIGURATION
       // ============================================================
-      const SCRIPT_URL = 'https://script.google.com/a/macros/skillstation.org/s/AKfycbxwYB4mwl22wQXmtNud-YCJngBIrOk9m1tmzUfqNtgTY_O-Jh2geoxWNtlltami5hmWxQ/exec';
+      const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxwYB4mwl22wQXmtNud-YCJngBIrOk9m1tmzUfqNtgTY_O-Jh2geoxWNtlltami5hmWxQ/exec';
       const BATCH_CODE = 'batch01T';
       const REQUEST_TIMEOUT_MS = 30000;
 
@@ -680,6 +680,7 @@
         postForm.action = SCRIPT_URL;
         postForm.target = responseFrame.name;
         postForm.acceptCharset = 'UTF-8';
+        postForm.enctype = 'application/x-www-form-urlencoded';
         postForm.style.display = 'none';
 
         const payloadInput = document.createElement('input');
