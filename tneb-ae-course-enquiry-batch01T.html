@@ -526,218 +526,261 @@
         </div>
     </footer>
 
-    <!-- JavaScript Logic -->
+    <!-- Updated form submission and validation logic -->
     <script>
-        // =========================================================================
-        // CONFIGURATION (SAME WEB APP & SHEET, BATCH 01 PARAMETER)
-        // =========================================================================
-        const SCRIPT_URL = 'https://script.google.com/a/macros/skillstation.org/s/AKfycbxwYB4mwl22wQXmtNud-YCJngBIrOk9m1tmzUfqNtgTY_O-Jh2geoxWNtlltami5hmWxQ/exec';
-        const BATCH_CODE = 'batch01T';
+      // ============================================================
+      // CONFIGURATION
+      // ============================================================
+      const SCRIPT_URL = 'https://script.google.com/a/macros/skillstation.org/s/AKfycbxwYB4mwl22wQXmtNud-YCJngBIrOk9m1tmzUfqNtgTY_O-Jh2geoxWNtlltami5hmWxQ/exec';
+      const BATCH_CODE = 'batch01T';
+      const REQUEST_TIMEOUT_MS = 30000;
 
-        // Set footer year dynamically
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-        const form = document.getElementById('enquiryForm');
-        const submitBtn = document.getElementById('submitBtn');
-        const btnText = document.getElementById('btnText');
-        const btnArrow = document.getElementById('btnArrow');
-        const btnSpinner = document.getElementById('btnSpinner');
+      const form = document.getElementById('enquiryForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const btnText = document.getElementById('btnText');
+      const btnArrow = document.getElementById('btnArrow');
+      const btnSpinner = document.getElementById('btnSpinner');
 
-        /**
-         * Helper to retrieve selected "What are you looking for?" checkboxes
-         */
-        function getSelectedLookingFor() {
-            const checked = Array.from(document.querySelectorAll('input[name="lookingForOption"]:checked'));
-            return checked.map(cb => cb.value);
-        }
+      // A hidden iframe allows a cross-origin HTML form POST without fetch/no-cors.
+      const responseFrame = document.createElement('iframe');
+      responseFrame.name = 'appsScriptResponseFrame';
+      responseFrame.id = 'appsScriptResponseFrame';
+      responseFrame.style.display = 'none';
+      responseFrame.setAttribute('title', 'Submission response');
+      document.body.appendChild(responseFrame);
 
-        /**
-         * Validates required fields and highlights errors cleanly
-         */
-        function validateForm() {
-            let isValid = true;
+      let activeRequestId = null;
+      let requestTimeout = null;
 
-            const fields = [
-                { id: 'fullName', check: (val) => val.trim().length >= 2 },
-                { id: 'currentStatus', check: (val) => val.trim() !== '' },
-                { id: 'department', check: (val) => val.trim() !== '' },
-                { id: 'passedOutYear', check: (val) => val.trim() !== '' },
-                { id: 'targetExam', check: (val) => val.trim() !== '' },
-                { id: 'earlierAttempt', check: (val) => val.trim() !== '' },
-                { id: 'email', check: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim()) },
-                { id: 'phone', check: (val) => val.replace(/\D/g, '').length >= 7 },
-                { id: 'locationTN', check: (val) => val.trim().length >= 2 },
-                { id: 'referralSource', check: (val) => val.trim() !== '' },
-                { id: 'joinTimeline', check: (val) => val.trim() !== '' },
-                { id: 'commMode', check: (val) => val.trim() !== '' }
-            ];
+      function getSelectedLookingFor() {
+        return Array.from(
+          document.querySelectorAll('input[name="lookingForOption"]:checked')
+        ).map(input => input.value);
+      }
 
-            fields.forEach(({ id, check }) => {
-                const input = document.getElementById(id);
-                const errEl = document.getElementById(`err-${id}`);
-                if (!check(input.value)) {
-                    isValid = false;
-                    input.classList.add('border-red-500', 'focus:ring-red-500', 'focus:border-red-500');
-                    input.classList.remove('border-slate-300');
-                    errEl.classList.remove('hidden');
-                } else {
-                    input.classList.remove('border-red-500', 'focus:ring-red-500', 'focus:border-red-500');
-                    input.classList.add('border-slate-300');
-                    errEl.classList.add('hidden');
-                }
-            });
+      function validateForm() {
+        let valid = true;
 
-            // Validate multi-select checkboxes for "What are you looking for?"
-            const lookingForContainer = document.getElementById('lookingForContainer');
-            const lookingForErr = document.getElementById('err-lookingFor');
-            if (getSelectedLookingFor().length === 0) {
-                isValid = false;
-                lookingForContainer.classList.add('border-red-500');
-                lookingForContainer.classList.remove('border-slate-200/80');
-                lookingForErr.classList.remove('hidden');
-            } else {
-                lookingForContainer.classList.remove('border-red-500');
-                lookingForContainer.classList.add('border-slate-200/80');
-                lookingForErr.classList.add('hidden');
-            }
+        const fields = [
+          { id: 'fullName', check: v => v.trim().length >= 2 },
+          { id: 'currentStatus', check: v => !!v.trim() },
+          { id: 'department', check: v => !!v.trim() },
+          { id: 'passedOutYear', check: v => !!v.trim() },
+          { id: 'targetExam', check: v => !!v.trim() },
+          { id: 'earlierAttempt', check: v => !!v.trim() },
+          { id: 'email', check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+          { id: 'phone', check: v => v.replace(/\D/g, '').length >= 7 },
+          { id: 'locationTN', check: v => v.trim().length >= 2 },
+          { id: 'referralSource', check: v => !!v.trim() },
+          { id: 'joinTimeline', check: v => !!v.trim() },
+          { id: 'commMode', check: v => !!v.trim() }
+        ];
 
-            // Validate Academic Counsellor Consent checkbox
-            const counsellorCheckbox = document.getElementById('counsellorConsent');
-            const counsellorErr = document.getElementById('err-counsellorConsent');
-            if (!counsellorCheckbox.checked) {
-                isValid = false;
-                counsellorErr.classList.remove('hidden');
-            } else {
-                counsellorErr.classList.add('hidden');
-            }
-
-            // Validate Terms & Conditions checkbox
-            const termsCheckbox = document.getElementById('termsConsent');
-            const termsErr = document.getElementById('err-termsConsent');
-            if (!termsCheckbox.checked) {
-                isValid = false;
-                termsErr.classList.remove('hidden');
-            } else {
-                termsErr.classList.add('hidden');
-            }
-
-            return isValid;
-        }
-
-        /**
-         * Toggles button loading state during network submission
-         */
-        function setLoading(isLoading) {
-            submitBtn.disabled = isLoading;
-            if (isLoading) {
-                btnText.textContent = 'Submitting Enquiry...';
-                btnArrow.classList.add('hidden');
-                btnSpinner.classList.remove('hidden');
-            } else {
-                btnText.textContent = 'Submit Batch 01T Enquiry';
-                btnArrow.classList.remove('hidden');
-                btnSpinner.classList.add('hidden');
-            }
-        }
-
-        /**
-         * Displays an accessible status banner inside the card
-         */
-        function showStatusAlert(type, title, message) {
-            const box = document.getElementById('statusAlert');
-            const icon = document.getElementById('statusIcon');
-            const titleEl = document.getElementById('statusTitle');
-            const msgEl = document.getElementById('statusMessage');
-
-            box.className = 'mx-6 sm:mx-8 mt-6 p-4 rounded-xl border text-sm transition-all';
-
-            if (type === 'success') {
-                box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
-                icon.innerHTML = `<svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
-            } else {
-                box.classList.add('bg-red-50', 'border-red-200', 'text-red-900');
-                icon.innerHTML = `<svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
-            }
-
-            titleEl.textContent = title;
-            msgEl.textContent = message;
-            box.classList.remove('hidden');
-            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-
-        function hideStatusAlert() {
-            document.getElementById('statusAlert').classList.add('hidden');
-        }
-
-        /**
-         * Handles form submission to Google Apps Script (Same Web App & Sheet)
-         */
-        form.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            hideStatusAlert();
-
-            if (!validateForm()) {
-                return;
-            }
-
-            const targetExamVal = document.getElementById('targetExam').value;
-            const currentStatusVal = document.getElementById('currentStatus').value;
-            const lookingForJoined = getSelectedLookingFor().join(', ');
-
-            const payload = {
-                batch: BATCH_CODE,
-                fullName: document.getElementById('fullName').value.trim(),
-                currentStatus: currentStatusVal,
-                educationLevel: currentStatusVal, // Retained key for backward compatibility with existing sheet columns
-                department: document.getElementById('department').value,
-                passedOutYear: document.getElementById('passedOutYear').value,
-                targetExam: targetExamVal,
-                course: `TNPSC / TNEB-AE (${targetExamVal}) - ${BATCH_CODE}`, // Retained key for existing sheet compatibility
-                earlierAttempt: document.getElementById('earlierAttempt').value,
-                lookingFor: lookingForJoined,
-                freeDemo: document.getElementById('freeDemo').checked ? 'Yes' : 'No',
-                email: document.getElementById('email').value.trim(),
-                phone: document.getElementById('phone').value.trim(),
-                locationTN: document.getElementById('locationTN').value.trim(),
-                referralSource: document.getElementById('referralSource').value,
-                joinTimeline: document.getElementById('joinTimeline').value,
-                commMode: document.getElementById('commMode').value,
-                counsellorConsent: document.getElementById('counsellorConsent').checked ? 'Yes' : 'No',
-                termsAccepted: document.getElementById('termsConsent').checked ? 'Yes' : 'No',
-                notes: document.getElementById('notes').value.trim() || 'N/A'
-            };
-
-            setLoading(true);
-
-            try {
-                // Live POST request to the same Google Apps Script Web App
-                await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: {
-                        'Content-Type': 'text/plain;charset=utf-8'
-                    },
-                    body: JSON.stringify(payload)
-                });
-
-                showStatusAlert(
-                    'success',
-                    'Batch 01T Enquiry Submitted Successfully!',
-                    `Thank you, ${payload.fullName}! Your enquiry for ${payload.targetExam} (${BATCH_CODE}) has been recorded. Our academic counsellor will reach out to you via ${payload.commMode}.`
-                );
-                form.reset();
-
-            } catch (error) {
-                console.error('Submission error:', error);
-                showStatusAlert(
-                    'error',
-                    'Submission Failed',
-                    'We could not connect to the server. Please check your internet connection and try again.'
-                );
-            } finally {
-                setLoading(false);
-            }
+        fields.forEach(({ id, check }) => {
+          const input = document.getElementById(id);
+          const error = document.getElementById(`err-${id}`);
+          const ok = check(input.value);
+          input.classList.toggle('border-red-500', !ok);
+          input.classList.toggle('focus:ring-red-500', !ok);
+          input.classList.toggle('focus:border-red-500', !ok);
+          input.classList.toggle('border-slate-300', ok);
+          if (error) error.classList.toggle('hidden', ok);
+          if (!ok) valid = false;
         });
+
+        const lookingContainer = document.getElementById('lookingForContainer');
+        const lookingError = document.getElementById('err-lookingFor');
+        const hasLookingFor = getSelectedLookingFor().length > 0;
+        lookingContainer.classList.toggle('border-red-500', !hasLookingFor);
+        lookingContainer.classList.toggle('border-slate-200/80', hasLookingFor);
+        lookingError.classList.toggle('hidden', hasLookingFor);
+        if (!hasLookingFor) valid = false;
+
+        ['counsellorConsent', 'termsConsent'].forEach(id => {
+          const checked = document.getElementById(id).checked;
+          document.getElementById(`err-${id}`).classList.toggle('hidden', checked);
+          if (!checked) valid = false;
+        });
+
+        if (!valid) {
+          const firstInvalid = form.querySelector('.border-red-500, input:invalid, select:invalid');
+          if (firstInvalid) firstInvalid.focus({ preventScroll: true });
+        }
+        return valid;
+      }
+
+      function setLoading(loading) {
+        submitBtn.disabled = loading;
+        btnText.textContent = loading ? 'Submitting Enquiry...' : 'Submit Batch 01T Enquiry';
+        btnArrow.classList.toggle('hidden', loading);
+        btnSpinner.classList.toggle('hidden', !loading);
+      }
+
+      function showStatusAlert(type, title, message) {
+        const box = document.getElementById('statusAlert');
+        const icon = document.getElementById('statusIcon');
+        document.getElementById('statusTitle').textContent = title;
+        document.getElementById('statusMessage').textContent = message;
+
+        box.className = 'mx-6 sm:mx-8 mt-6 p-4 rounded-xl border text-sm transition-all';
+        if (type === 'success') {
+          box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+          icon.innerHTML = '<svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+        } else {
+          box.classList.add('bg-red-50', 'border-red-200', 'text-red-900');
+          icon.innerHTML = '<svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+        }
+        box.classList.remove('hidden');
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function hideStatusAlert() {
+        document.getElementById('statusAlert').classList.add('hidden');
+      }
+
+      function buildPayload() {
+        const currentStatus = document.getElementById('currentStatus').value;
+        const targetExam = document.getElementById('targetExam').value;
+
+        return {
+          requestId: (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID()
+            : `req-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+          batch: BATCH_CODE,
+          fullName: document.getElementById('fullName').value.trim(),
+          currentStatus: currentStatus,
+          // Legacy aliases retained for compatibility with older deployments.
+          educationLevel: currentStatus,
+          department: document.getElementById('department').value,
+          passedOutYear: document.getElementById('passedOutYear').value,
+          targetExam: targetExam,
+          course: `TNPSC / TNEB-AE (${targetExam}) - ${BATCH_CODE}`,
+          earlierAttempt: document.getElementById('earlierAttempt').value,
+          lookingFor: getSelectedLookingFor().join(', '),
+          freeDemo: document.getElementById('freeDemo').checked ? 'Yes' : 'No',
+          email: document.getElementById('email').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          locationTN: document.getElementById('locationTN').value.trim(),
+          referralSource: document.getElementById('referralSource').value,
+          joinTimeline: document.getElementById('joinTimeline').value,
+          commMode: document.getElementById('commMode').value,
+          counsellorConsent: document.getElementById('counsellorConsent').checked ? 'Yes' : 'No',
+          termsAccepted: document.getElementById('termsConsent').checked ? 'Yes' : 'No',
+          notes: document.getElementById('notes').value.trim()
+        };
+      }
+
+      function postToAppsScript(payload) {
+        // Use a real HTML form POST. Unlike fetch(no-cors), this does not
+        // hide network/server errors from the Apps Script response page.
+        const postForm = document.createElement('form');
+        postForm.method = 'POST';
+        postForm.action = SCRIPT_URL;
+        postForm.target = responseFrame.name;
+        postForm.acceptCharset = 'UTF-8';
+        postForm.style.display = 'none';
+
+        const payloadInput = document.createElement('input');
+        payloadInput.type = 'hidden';
+        payloadInput.name = 'payload';
+        payloadInput.value = JSON.stringify(payload);
+        postForm.appendChild(payloadInput);
+
+        document.body.appendChild(postForm);
+        postForm.submit();
+        postForm.remove();
+      }
+
+      window.addEventListener('message', function(event) {
+        // Only accept messages from the iframe created for this submission.
+        if (event.source !== responseFrame.contentWindow) return;
+        const result = event.data;
+        if (!result || result.type !== 'SKILL_STATION_ENQUIRY_RESULT') return;
+        if (!activeRequestId || result.requestId !== activeRequestId) return;
+
+        clearTimeout(requestTimeout);
+        requestTimeout = null;
+        activeRequestId = null;
+        setLoading(false);
+
+        if (result.success) {
+          const name = document.getElementById('fullName').value.trim();
+          showStatusAlert(
+            'success',
+            'Enquiry Submitted Successfully!',
+            result.duplicate
+              ? 'This enquiry was already received. No duplicate row was added.'
+              : `Thank you, ${name}! Your enquiry has been saved. Our academic counsellor will contact you via your preferred mode.`
+          );
+          form.reset();
+        } else {
+          showStatusAlert(
+            'error',
+            'Submission Could Not Be Saved',
+            result.message || 'The server could not save your enquiry. Please try again.'
+          );
+        }
+      });
+
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        hideStatusAlert();
+
+        if (activeRequestId) return;
+        if (!validateForm()) return;
+
+        const payload = buildPayload();
+        activeRequestId = payload.requestId;
+        setLoading(true);
+
+        try {
+          postToAppsScript(payload);
+        } catch (error) {
+          clearTimeout(requestTimeout);
+          activeRequestId = null;
+          setLoading(false);
+          showStatusAlert('error', 'Submission Failed', 'The enquiry could not be sent. Please try again.');
+          console.error(error);
+          return;
+        }
+
+        requestTimeout = setTimeout(() => {
+          if (!activeRequestId) return;
+          activeRequestId = null;
+          setLoading(false);
+          showStatusAlert(
+            'error',
+            'No Server Confirmation Received',
+            'We could not confirm that your enquiry was saved. Please check your connection and try submitting again. If this continues, contact the academy.'
+          );
+        }, REQUEST_TIMEOUT_MS);
+      });
+
+      // Hide validation messages as users correct their answers.
+      form.addEventListener('input', function(event) {
+        const id = event.target.id;
+        if (id && document.getElementById(`err-${id}`)) {
+          document.getElementById(`err-${id}`).classList.add('hidden');
+          event.target.classList.remove('border-red-500', 'focus:ring-red-500', 'focus:border-red-500');
+          event.target.classList.add('border-slate-300');
+        }
+      });
+
+      form.addEventListener('change', function(event) {
+        if (event.target.name === 'lookingForOption' && getSelectedLookingFor().length) {
+          document.getElementById('err-lookingFor').classList.add('hidden');
+          document.getElementById('lookingForContainer').classList.remove('border-red-500');
+          document.getElementById('lookingForContainer').classList.add('border-slate-200/80');
+        }
+        if (event.target.id === 'counsellorConsent' && event.target.checked) {
+          document.getElementById('err-counsellorConsent').classList.add('hidden');
+        }
+        if (event.target.id === 'termsConsent' && event.target.checked) {
+          document.getElementById('err-termsConsent').classList.add('hidden');
+        }
+      });
     </script>
 </body>
 </html>
