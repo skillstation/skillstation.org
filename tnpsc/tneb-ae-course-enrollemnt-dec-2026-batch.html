@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Station Academy | TNPSC & TNEB-AE Course Enrollment (Dec 2026 Batch)</title>
+    <!-- Blue theme favicon for browser tabs -->
+    <link rel="icon" type="image/png" href="https://skillstation.org/assets/ss-logo-50p-blue.png">
+    <link rel="shortcut icon" type="image/png" href="https://skillstation.org/assets/ss-logo-50p-blue.png">
+    <link rel="apple-touch-icon" href="https://skillstation.org/assets/ss-logo-50p-blue.png">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: inline-flex;
+            white-space: nowrap;
+            animation: marquee-scroll 32s linear infinite;
+        }
+        .marquee-wrapper:hover .animate-marquee {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-600 selection:text-white">
+
+    <!-- Top Announcement Marquee Bar -->
+    <div class="bg-amber-400 text-slate-950 border-b border-amber-500/40 overflow-hidden py-2 text-xs sm:text-sm font-semibold marquee-wrapper">
+        <div class="animate-marquee">
+            <span class="mx-6 inline-flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+                Registration of Free Demo Classes closes by Sun, 13 Dec!
+                <span class="opacity-50">&bull;</span>
+                <a href="http://skillstation.org/tnpsc/tneb-ae-crash-course-information-brochure.pdf" target="_blank" rel="noopener noreferrer" class="underline decoration-slate-900 underline-offset-2 text-brand-900 hover:text-brand-700 font-bold">
+                    Download Course Information Brochure Here
+                </a>
+                <span class="opacity-50">&bull;</span>
+                Fees may be subject to revision on or after Sun, 13 Dec 11:59 PM
+                <span class="opacity-50">&bull;</span>
+                <a href="#enrollmentForm" class="px-2 py-0.5 rounded bg-brand-900 text-white text-xs font-bold hover:bg-brand-800 transition">Enroll Now</a>
+            </span>
+            <span class="mx-6 inline-flex items-center gap-2" aria-hidden="true">
+                <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+                Registration of Free Demo Classes closes by Sun, 13 Dec!
+                <span class="opacity-50">&bull;</span>
+                <a href="http://skillstation.org/tnpsc/tneb-ae-crash-course-information-brochure.pdf" target="_blank" rel="noopener noreferrer" class="underline decoration-slate-900 underline-offset-2 text-brand-900 hover:text-brand-700 font-bold">
+                    Download Course Information Brochure Here
+                </a>
+                <span class="opacity-50">&bull;</span>
+                Fees may be subject to revision on or after Sun, 13 Dec 11:59 PM
+                <span class="opacity-50">&bull;</span>
+                <a href="#enrollmentForm" class="px-2 py-0.5 rounded bg-brand-900 text-white text-xs font-bold hover:bg-brand-800 transition">Enroll Now</a>
+            </span>
+        </div>
+    </div>
+
+    <!-- Top Navigation / Header -->
+    <header class="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+            <!-- Academy Brand Logo & Name -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center shadow-inner p-1.5">
+                    <img src="https://skillstation.org/assets/ss-logo-50p-white.png" alt="Skill Station Academy Logo" class="w-full h-full object-contain">
+                </div>
+                <div>
+                    <span class="text-lg sm:text-xl font-bold tracking-tight block leading-none">Skill Station Academy</span>
+                    <span class="text-xs text-brand-200 font-medium">Committed to Excellence</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+                <a href="http://skillstation.org/tnpsc/tneb-ae-crash-course-information-brochure.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-xs font-semibold text-white transition inline-flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Course Brochure
+                </a>
+                <span class="px-3 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-300/30 text-xs font-semibold tracking-wide text-emerald-200">
+                    DEC 2026 BATCH ENROLLMENT
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner Sub-strip -->
+    <div class="bg-brand-800 text-brand-100 border-t border-brand-700/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 text-center">
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-brand-700/80 border border-brand-500/40 text-xs font-semibold uppercase tracking-wider text-brand-200">
+                    Official Course Registration
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-xs font-semibold text-amber-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+                    Fee Revision After Sun, 13 Dec 11:59 PM
+                </span>
+            </div>
+            <h1 id="formTitle" class="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                TNPSC / TNEB-AE Course Enrollment — Dec 2026 Batch
+            </h1>
+            <p id="formSubtitle" class="mt-2.5 text-sm sm:text-base text-brand-200 max-w-2xl mx-auto leading-relaxed">
+                Complete your payment using the official bank details below and submit this registration form with your payment screenshot to confirm your seat for the <strong class="text-white font-semibold">Dec 2026 Batch</strong>.
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Form Container -->
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 sm:px-6 -mt-6 mb-12">
+        <div class="bg-white rounded-2xl shadow-xl shadow-brand-950/5 border border-slate-200/80 overflow-hidden">
+
+            <!-- Status Alert Box -->
+            <div id="statusAlert" class="hidden mx-6 sm:mx-8 mt-6 p-4 rounded-xl border text-sm transition-all" role="alert">
+                <div class="flex items-start gap-3">
+                    <div id="statusIcon" class="shrink-0 mt-0.5"></div>
+                    <div class="flex-1">
+                        <h3 id="statusTitle" class="font-semibold"></h3>
+                        <p id="statusMessage" class="mt-1 text-xs sm:text-sm opacity-90"></p>
+                    </div>
+                    <button type="button" onclick="hideStatusAlert()" class="text-current opacity-60 hover:opacity-100 p-1 rounded-lg cursor-pointer" aria-label="Close message">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Enrollment Form -->
+            <form id="enrollmentForm" class="p-6 sm:p-8 space-y-6" novalidate>
+
+                <!-- Row 1: Full Name & Current Status -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="fullName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Student Full Name <span class="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            required
+                            placeholder="e.g., Karthik Subramanian"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-fullName">Please enter your full name.</p>
+                    </div>
+
+                    <div>
+                        <label for="currentStatus" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Current Status <span class="text-red-500">*</span>
+                        </label>
+                        <select
+                            id="currentStatus"
+                            name="currentStatus"
+                            required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                            <option value="" disabled selected>Select current status...</option>
+                            <option value="College Student (Final / Pre-Final Year)">College Student (Final / Pre-Final Year)</option>
+                            <option value="Engineering Graduate (Full-time Aspirant)">Engineering Graduate (Full-time Aspirant)</option>
+                            <option value="Working Professional">Working Professional</option>
+                        </select>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-currentStatus">Please select your current status.</p>
+                    </div>
+                </div>
+
+                <!-- Row 2: Department & Year of Passed Out -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="department" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Engineering Department <span class="text-red-500">*</span>
+                        </label>
+                        <select
+                            id="department"
+                            name="department"
+                            required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                            <option value="" disabled selected>Select department...</option>
+                            <option value="EEE">EEE (Electrical &amp; Electronics Engineering)</option>
+                            <option value="MECH">MECH (Mechanical Engineering)</option>
+                            <option value="CIVIL">CIVIL (Civil Engineering)</option>
+                            <option value="ECE">ECE (Electronics &amp; Communication Engineering)</option>
+                            <option value="Other">Other Engineering Discipline</option>
+                        </select>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-department">Please select your engineering department.</p>
+                    </div>
+
+                    <div>
+                        <label for="passedOutYear" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Year of Passed Out <span class="text-red-500">*</span>
+                        </label>
+                        <select
+                            id="passedOutYear"
+                            name="passedOutYear"
+                            required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                            <option value="" disabled selected>Select year...</option>
+                            <option value="2028 (Pursuing)">2028 (Pursuing)</option>
+                            <option value="2027 (Pursuing)">2027 (Pursuing)</option>
+                            <option value="2026">2026</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                            <option value="2019">2019</option>
+                            <option value="2018">2018</option>
+                            <option value="2017">2017</option>
+                            <option value="2016">2016</option>
+                            <option value="2015">2015</option>
+                            <option value="2014">2014</option>
+                            <option value="2013">2013</option>
+                            <option value="2012 or Earlier">2012 or Earlier</option>
+                        </select>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-passedOutYear">Please select your graduation / passed out year.</p>
+                    </div>
+                </div>
+
+                <!-- Row 3: Target Exam & Preferred Learning Mode -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="targetExam" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Exam Enrolling For <span class="text-red-500">*</span>
+                        </label>
+                        <select
+                            id="targetExam"
+                            name="targetExam"
+                            required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                            <option value="" disabled selected>Select target exam...</option>
+                            <option value="TNEB - AE (Assistant Engineer)">TNEB - AE (Assistant Engineer)</option>
+                            <option value="TNEB - TA (Technical Assistant)">TNEB - TA (Technical Assistant)</option>
+                            <option value="TNPSC Combined Engineering Services (CESE)">TNPSC Combined Engineering Services (CESE)</option>
+                            <option value="Both TNEB-AE & TNPSC CESE">Both TNEB-AE &amp; TNPSC CESE</option>
+                            <option value="Other State / Central Govt Engineering Exams">Other Govt Engineering Exams (SSC JE / TRB / RRB)</option>
+                        </select>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-targetExam">Please select the exam you are enrolling for.</p>
+                    </div>
+
+                    <div>
+                        <label for="learningMode" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Preferred Mode of Class <span class="text-red-500">*</span>
+                        </label>
+                        <select
+                            id="learningMode"
+                            name="learningMode"
+                            required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                            <option value="" disabled selected>Select class mode...</option>
+                            <option value="Offline Classroom">Offline Classroom</option>
+                            <option value="Live Online Class (with Recordings)">Live Online Class (with Recordings)</option>
+                            <option value="Self-paced Online (Pre-recorded)">Self-paced Online (Pre-recorded)</option>
+                            <option value="Not Applicable (Books / Test Series Only)">Not Applicable (Books / Test Series Only)</option>
+                        </select>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-learningMode">Please select your preferred class mode.</p>
+                    </div>
+                </div>
+
+                <!-- Row 4: Course Enrollment Package Checkboxes -->
+                <div id="enrollmentPackageContainer" class="bg-slate-50/80 p-4 sm:p-5 rounded-xl border border-slate-200/80 space-y-3">
+                    <div>
+                        <span class="block text-sm font-semibold text-slate-700 mb-1">
+                            Select Enrollment Package(s) <span class="text-red-500">*</span>
+                        </span>
+                        <p class="text-xs text-slate-500 mb-3">Choose the course package or study modules you are enrolling for:</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:border-brand-400 transition cursor-pointer select-none">
+                                <input
+                                    type="checkbox"
+                                    name="enrollmentPackage"
+                                    value="Full Course (Course + Books + Test)"
+                                    class="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
+                                >
+                                <span class="text-sm font-medium text-slate-800 leading-snug">
+                                    Full Course
+                                    <span class="block text-xs font-normal text-brand-700">(Includes Course + Books + Test)</span>
+                                </span>
+                            </label>
+
+                            <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:border-brand-400 transition cursor-pointer select-none">
+                                <input
+                                    type="checkbox"
+                                    name="enrollmentPackage"
+                                    value="Any One Subject (Paper 1 or Paper 2)"
+                                    class="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
+                                >
+                                <span class="text-sm font-medium text-slate-800 leading-snug">
+                                    Any One Subject (P1 or P2)
+                                    <span class="block text-xs font-normal text-slate-500">Single paper / module enrollment</span>
+                                </span>
+                            </label>
+
+                            <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:border-brand-400 transition cursor-pointer select-none">
+                                <input
+                                    type="checkbox"
+                                    name="enrollmentPackage"
+                                    value="Book Material Only"
+                                    class="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
+                                >
+                                <span class="text-sm font-medium text-slate-800 leading-snug">
+                                    Book Material Only
+                                    <span class="block text-xs font-normal text-slate-500">Printed study materials &amp; notes</span>
+                                </span>
+                            </label>
+
+                            <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:border-brand-400 transition cursor-pointer select-none">
+                                <input
+                                    type="checkbox"
+                                    name="enrollmentPackage"
+                                    value="Online Test Series Only"
+                                    class="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
+                                >
+                                <span class="text-sm font-medium text-slate-800 leading-snug">
+                                    Online Test Series Only
+                                    <span class="block text-xs font-normal text-slate-500">Topic-wise &amp; full-length mock tests</span>
+                                </span>
+                            </label>
+                        </div>
+                        <p class="mt-1.5 text-xs text-red-600 hidden" id="err-enrollmentPackage">Please select at least one enrollment package.</p>
+                    </div>
+                </div>
+
+                <!-- Row 5: Official Bank Account Details & Payment Screenshot Upload -->
+                <div class="bg-brand-50/70 p-4 sm:p-5 rounded-xl border border-brand-200/80 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-brand-200/70 pb-3">
+                        <div>
+                            <h2 class="text-sm font-bold text-brand-900 uppercase tracking-wide flex items-center gap-2">
+                                <svg class="w-4 h-4 text-brand-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                                </svg>
+                                Official Bank Transfer / UPI Payment Details
+                            </h2>
+                            <p class="text-xs text-slate-600 mt-0.5">Transfer your course fee to the account below and attach the payment screenshot.</p>
+                        </div>
+                        <a href="http://skillstation.org/tnpsc/tneb-ae-crash-course-information-brochure.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-brand-700 hover:text-brand-900 underline underline-offset-2">
+                            View Fee Structure (Brochure PDF)
+                        </a>
+                    </div>
+
+                    <!-- Bank Details Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="bg-white p-3 rounded-xl border border-brand-200/80 shadow-xs">
+                            <span class="block text-[11px] font-medium uppercase tracking-wider text-slate-400">Account Name</span>
+                            <div class="mt-1 flex items-center justify-between gap-2">
+                                <span id="bankNameVal" class="text-sm font-bold text-slate-800">Skill Station Academy</span>
+                                <button type="button" onclick="copyText('Skill Station Academy', this)" class="text-xs px-2 py-0.5 rounded bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold transition cursor-pointer" title="Copy Name">Copy</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-xl border border-brand-200/80 shadow-xs">
+                            <span class="block text-[11px] font-medium uppercase tracking-wider text-slate-400">Account Number</span>
+                            <div class="mt-1 flex items-center justify-between gap-2">
+                                <span id="bankAcVal" class="text-sm font-bold text-slate-800 font-mono">45371532653</span>
+                                <button type="button" onclick="copyText('45371532653', this)" class="text-xs px-2 py-0.5 rounded bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold transition cursor-pointer" title="Copy A/c Number">Copy</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-xl border border-brand-200/80 shadow-xs">
+                            <span class="block text-[11px] font-medium uppercase tracking-wider text-slate-400">IFSC Code</span>
+                            <div class="mt-1 flex items-center justify-between gap-2">
+                                <span id="bankIfscVal" class="text-sm font-bold text-slate-800 font-mono">SBIN0010515</span>
+                                <button type="button" onclick="copyText('SBIN0010515', this)" class="text-xs px-2 py-0.5 rounded bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold transition cursor-pointer" title="Copy IFSC">Copy</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Screenshot File Upload -->
+                    <div class="pt-1">
+                        <label for="paymentScreenshot" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Attach Payment Screenshot <span class="text-red-500">*</span>
+                        </label>
+                        <div id="dropzoneBox" class="relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-brand-300 bg-white px-4 py-5 text-center hover:border-brand-500 transition cursor-pointer">
+                            <input
+                                type="file"
+                                id="paymentScreenshot"
+                                name="paymentScreenshot"
+                                accept="image/png, image/jpeg, image/jpg, image/webp, application/pdf"
+                                required
+                                class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                            >
+                            <svg class="w-8 h-8 text-brand-500 mb-1.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                            </svg>
+                            <p id="filePromptText" class="text-sm font-medium text-slate-700">
+                                Click to upload or drag &amp; drop payment screenshot
+                            </p>
+                            <p id="fileMetaText" class="text-xs text-slate-400 mt-0.5">
+                                Supports JPG, PNG, WEBP, or PDF (Max 5 MB)
+                            </p>
+                        </div>
+                        <p class="mt-1.5 text-xs text-red-600 hidden" id="err-paymentScreenshot">Please attach your payment screenshot (max 5 MB).</p>
+                    </div>
+                </div>
+
+                <!-- Row 6: Email & Phone Number -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Email Address <span class="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            placeholder="name@example.com"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-email">Please enter a valid email address.</p>
+                    </div>
+
+                    <div>
+                        <label for="phone" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Phone / WhatsApp Number <span class="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            required
+                            placeholder="e.g., +91 98765 43210"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-phone">Please enter a valid phone number.</p>
+                    </div>
+                </div>
+
+                <!-- Row 7: Current Location / Postal Address & Preferred Communication Mode -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="locationTN" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Current Location / City in Tamil Nadu <span class="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="locationTN"
+                            name="locationTN"
+                            required
+                            list="tnDistricts"
+                            placeholder="e.g., Chennai, Coimbatore, Madurai..."
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                        <datalist id="tnDistricts">
+                            <option value="Chennai">
+                            <option value="Coimbatore">
+                            <option value="Madurai">
+                            <option value="Tiruchirappalli">
+                            <option value="Salem">
+                            <option value="Tirunelveli">
+                            <option value="Tiruppur">
+                            <option value="Erode">
+                            <option value="Vellore">
+                            <option value="Thoothukudi">
+                            <option value="Thanjavur">
+                            <option value="Dindigul">
+                            <option value="Kancheepuram">
+                            <option value="Chengalpattu">
+                            <option value="Tiruvallur">
+                            <option value="Nagercoil / Kanyakumari">
+                            <option value="Karur">
+                            <option value="Namakkal">
+                            <option value="Hosur / Krishnagiri">
+                            <option value="Cuddalore">
+                            <option value="Outside Tamil Nadu">
+                        </datalist>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-locationTN">Please enter your current city / district.</p>
+                    </div>
+
+                    <div>
+                        <label for="commMode" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Preferred Communication Mode <span class="text-red-500">*</span>
+                        </label>
+                        <select
+                            id="commMode"
+                            name="commMode"
+                            required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+                        >
+                            <option value="" disabled selected>Select preferred mode...</option>
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="Call">Call</option>
+                            <option value="Email">Email</option>
+                        </select>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-commMode">Please select a preferred communication mode.</p>
+                    </div>
+                </div>
+
+                <!-- Optional Notes / Subject Choice / Shipping Address -->
+                <div>
+                    <label for="notes" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        Subject Preference (if P1/P2) / Postal Address / Transaction Notes <span class="text-slate-400 font-normal">(Optional)</span>
+                    </label>
+                    <textarea
+                        id="notes"
+                        name="notes"
+                        rows="3"
+                        placeholder="Mention specific subject (if choosing P1 or P2), courier address (for book dispatch), or UPI/Transaction reference..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition resize-y"
+                    ></textarea>
+                </div>
+
+                <!-- Consent Checkboxes -->
+                <div class="space-y-3 pt-1">
+                    <!-- Academic Team Contact Consent -->
+                    <div>
+                        <div class="flex items-start gap-2.5">
+                            <input
+                                type="checkbox"
+                                id="counsellorConsent"
+                                name="counsellorConsent"
+                                required
+                                class="mt-1 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
+                            >
+                            <label for="counsellorConsent" class="text-xs sm:text-sm text-slate-600 leading-snug cursor-pointer">
+                                I confirm my details and payment screenshot are accurate and consent to be contacted by Skill Station Academy regarding my Dec 2026 Batch enrollment and onboarding. <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-counsellorConsent">Please confirm your enrollment contact consent.</p>
+                    </div>
+
+                    <!-- Terms and Conditions Checkbox -->
+                    <div>
+                        <div class="flex items-start gap-2.5">
+                            <input
+                                type="checkbox"
+                                id="termsConsent"
+                                name="termsConsent"
+                                required
+                                class="mt-1 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
+                            >
+                            <label for="termsConsent" class="text-xs sm:text-sm text-slate-600 leading-snug cursor-pointer">
+                                I have read and agree to the <a href="https://skillstation.org/docs/data-consent.html" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:text-brand-800 font-semibold underline underline-offset-2">Terms and Conditions</a>. <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="err-termsConsent">You must read and agree to the Terms and Conditions to enroll.</p>
+                    </div>
+                </div>
+
+                <!-- Single Submit Button -->
+                <div class="pt-2">
+                    <button
+                        type="submit"
+                        id="submitBtn"
+                        class="w-full py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white font-semibold text-sm sm:text-base shadow-lg shadow-brand-600/25 hover:shadow-brand-700/30 focus:outline-none focus:ring-4 focus:ring-brand-500/30 transition flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                        <span id="btnText">Complete Dec 2026 Batch Enrollment</span>
+                        <svg id="btnArrow" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                        <!-- Loading Spinner -->
+                        <svg id="btnSpinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Privacy / Reassurance Footer Note -->
+                <p class="text-center text-xs text-slate-400">
+                    Your enrollment details and payment receipt are securely recorded at Skill Station Academy. We never share your information with third parties.
+                </p>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>&copy; <span id="currentYear"></span> Skill Station Academy. All rights reserved.</p>
+            <a href="http://skillstation.org/tnpsc/tneb-ae-crash-course-information-brochure.pdf" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:text-brand-800 font-medium underline underline-offset-2">
+                Download TNEB-AE Crash Course Information Brochure (PDF)
+            </a>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // =========================================================================
+        // CONFIGURATION (SAME WEB APP, ROUTES TO SHEET "CNF")
+        // =========================================================================
+        const SCRIPT_URL = 'https://script.google.com/a/macros/skillstation.org/s/AKfycbwCAp3IUHiAmiNzSaS9AlmjCp8epj3E61Km6Le8gP2W_RcKDTlLPeMObkssrNgr2x8tCA/exec';
+        const BATCH_CODE = 'Dec-2026-Batch';
+        const TARGET_SHEET = 'CNF';
+        const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
+
+        // Set footer year dynamically
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const form = document.getElementById('enrollmentForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnArrow = document.getElementById('btnArrow');
+        const btnSpinner = document.getElementById('btnSpinner');
+        const fileInput = document.getElementById('paymentScreenshot');
+        const dropzoneBox = document.getElementById('dropzoneBox');
+        const filePromptText = document.getElementById('filePromptText');
+        const fileMetaText = document.getElementById('fileMetaText');
+
+        /**
+         * Copy bank details helper
+         */
+        function copyText(text, btnEl) {
+            navigator.clipboard.writeText(text).then(() => {
+                const original = btnEl.textContent;
+                btnEl.textContent = 'Copied!';
+                btnEl.classList.add('bg-emerald-100', 'text-emerald-800');
+                setTimeout(() => {
+                    btnEl.textContent = original;
+                    btnEl.classList.remove('bg-emerald-100', 'text-emerald-800');
+                }, 1500);
+            });
+        }
+
+        /**
+         * Update file upload UI on selection
+         */
+        fileInput.addEventListener('change', function () {
+            const errEl = document.getElementById('err-paymentScreenshot');
+            if (fileInput.files && fileInput.files[0]) {
+                const file = fileInput.files[0];
+                if (file.size > MAX_FILE_SIZE_BYTES) {
+                    errEl.textContent = 'File is too large (' + (file.size / (1024 * 1024)).toFixed(2) + ' MB). Maximum allowed size is 5 MB.';
+                    errEl.classList.remove('hidden');
+                    dropzoneBox.classList.add('border-red-500');
+                    dropzoneBox.classList.remove('border-brand-300', 'border-emerald-400');
+                    filePromptText.textContent = 'Selected file exceeds 5 MB limit';
+                    fileMetaText.textContent = 'Please choose a smaller screenshot (JPG, PNG, WEBP, or PDF)';
+                } else {
+                    errEl.classList.add('hidden');
+                    dropzoneBox.classList.remove('border-red-500', 'border-brand-300');
+                    dropzoneBox.classList.add('border-emerald-400', 'bg-emerald-50/40');
+                    filePromptText.textContent = file.name;
+                    fileMetaText.textContent = (file.size / 1024).toFixed(1) + ' KB — Ready to upload';
+                }
+            } else {
+                dropzoneBox.classList.remove('border-emerald-400', 'bg-emerald-50/40');
+                dropzoneBox.classList.add('border-brand-300');
+                filePromptText.textContent = 'Click to upload or drag & drop payment screenshot';
+                fileMetaText.textContent = 'Supports JPG, PNG, WEBP, or PDF (Max 5 MB)';
+            }
+        });
+
+        /**
+         * Convert selected file to Base64 payload
+         */
+        function readFileAsBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const result = reader.result;
+                    const base64Data = result.split(',')[1];
+                    resolve({
+                        fileName: file.name,
+                        mimeType: file.type || 'application/octet-stream',
+                        base64Data: base64Data
+                    });
+                };
+                reader.onerror = (err) => reject(err);
+                reader.readAsDataURL(file);
+            });
+        }
+
+        /**
+         * Helper to retrieve selected Enrollment Package checkboxes
+         */
+        function getSelectedPackages() {
+            const checked = Array.from(document.querySelectorAll('input[name="enrollmentPackage"]:checked'));
+            return checked.map(cb => cb.value);
+        }
+
+        /**
+         * Validates required fields and highlights errors cleanly
+         */
+        function validateForm() {
+            let isValid = true;
+
+            const fields = [
+                { id: 'fullName', check: (val) => val.trim().length >= 2 },
+                { id: 'currentStatus', check: (val) => val.trim() !== '' },
+                { id: 'department', check: (val) => val.trim() !== '' },
+                { id: 'passedOutYear', check: (val) => val.trim() !== '' },
+                { id: 'targetExam', check: (val) => val.trim() !== '' },
+                { id: 'learningMode', check: (val) => val.trim() !== '' },
+                { id: 'email', check: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim()) },
+                { id: 'phone', check: (val) => val.replace(/\D/g, '').length >= 7 },
+                { id: 'locationTN', check: (val) => val.trim().length >= 2 },
+                { id: 'commMode', check: (val) => val.trim() !== '' }
+            ];
+
+            fields.forEach(({ id, check }) => {
+                const input = document.getElementById(id);
+                const errEl = document.getElementById(`err-${id}`);
+                if (!check(input.value)) {
+                    isValid = false;
+                    input.classList.add('border-red-500', 'focus:ring-red-500', 'focus:border-red-500');
+                    input.classList.remove('border-slate-300');
+                    errEl.classList.remove('hidden');
+                } else {
+                    input.classList.remove('border-red-500', 'focus:ring-red-500', 'focus:border-red-500');
+                    input.classList.add('border-slate-300');
+                    errEl.classList.add('hidden');
+                }
+            });
+
+            // Validate multi-select checkboxes for Enrollment Packages
+            const pkgContainer = document.getElementById('enrollmentPackageContainer');
+            const pkgErr = document.getElementById('err-enrollmentPackage');
+            if (getSelectedPackages().length === 0) {
+                isValid = false;
+                pkgContainer.classList.add('border-red-500');
+                pkgContainer.classList.remove('border-slate-200/80');
+                pkgErr.classList.remove('hidden');
+            } else {
+                pkgContainer.classList.remove('border-red-500');
+                pkgContainer.classList.add('border-slate-200/80');
+                pkgErr.classList.add('hidden');
+            }
+
+            // Validate Payment Screenshot Upload
+            const screenshotErr = document.getElementById('err-paymentScreenshot');
+            if (!fileInput.files || !fileInput.files[0]) {
+                isValid = false;
+                dropzoneBox.classList.add('border-red-500');
+                dropzoneBox.classList.remove('border-brand-300');
+                screenshotErr.textContent = 'Please attach your payment screenshot.';
+                screenshotErr.classList.remove('hidden');
+            } else if (fileInput.files[0].size > MAX_FILE_SIZE_BYTES) {
+                isValid = false;
+                dropzoneBox.classList.add('border-red-500');
+                dropzoneBox.classList.remove('border-brand-300');
+                screenshotErr.textContent = 'File exceeds 5 MB limit. Please upload a smaller screenshot.';
+                screenshotErr.classList.remove('hidden');
+            } else {
+                dropzoneBox.classList.remove('border-red-500');
+                screenshotErr.classList.add('hidden');
+            }
+
+            // Validate Consent checkbox
+            const counsellorCheckbox = document.getElementById('counsellorConsent');
+            const counsellorErr = document.getElementById('err-counsellorConsent');
+            if (!counsellorCheckbox.checked) {
+                isValid = false;
+                counsellorErr.classList.remove('hidden');
+            } else {
+                counsellorErr.classList.add('hidden');
+            }
+
+            // Validate Terms & Conditions checkbox
+            const termsCheckbox = document.getElementById('termsConsent');
+            const termsErr = document.getElementById('err-termsConsent');
+            if (!termsCheckbox.checked) {
+                isValid = false;
+                termsErr.classList.remove('hidden');
+            } else {
+                termsErr.classList.add('hidden');
+            }
+
+            return isValid;
+        }
+
+        /**
+         * Toggles button loading state during network submission
+         */
+        function setLoading(isLoading) {
+            submitBtn.disabled = isLoading;
+            if (isLoading) {
+                btnText.textContent = 'Uploading Receipt & Submitting...';
+                btnArrow.classList.add('hidden');
+                btnSpinner.classList.remove('hidden');
+            } else {
+                btnText.textContent = 'Complete Dec 2026 Batch Enrollment';
+                btnArrow.classList.remove('hidden');
+                btnSpinner.classList.add('hidden');
+            }
+        }
+
+        /**
+         * Displays an accessible status banner inside the card
+         */
+        function showStatusAlert(type, title, message) {
+            const box = document.getElementById('statusAlert');
+            const icon = document.getElementById('statusIcon');
+            const titleEl = document.getElementById('statusTitle');
+            const msgEl = document.getElementById('statusMessage');
+
+            box.className = 'mx-6 sm:mx-8 mt-6 p-4 rounded-xl border text-sm transition-all';
+
+            if (type === 'success') {
+                box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+                icon.innerHTML = `<svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+            } else {
+                box.classList.add('bg-red-50', 'border-red-200', 'text-red-900');
+                icon.innerHTML = `<svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+            }
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function hideStatusAlert() {
+            document.getElementById('statusAlert').classList.add('hidden');
+        }
+
+        /**
+         * Handles form submission to Google Apps Script (Routes to CNF Sheet)
+         */
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            hideStatusAlert();
+
+            if (!validateForm()) {
+                return;
+            }
+
+            setLoading(true);
+
+            try {
+                const packagesJoined = getSelectedPackages().join(', ');
+                const screenshotFile = fileInput.files[0];
+                const filePayload = await readFileAsBase64(screenshotFile);
+
+                const payload = {
+                    targetSheet: TARGET_SHEET,
+                    batch: BATCH_CODE,
+                    fullName: document.getElementById('fullName').value.trim(),
+                    currentStatus: document.getElementById('currentStatus').value,
+                    department: document.getElementById('department').value,
+                    passedOutYear: document.getElementById('passedOutYear').value,
+                    targetExam: document.getElementById('targetExam').value,
+                    learningMode: document.getElementById('learningMode').value,
+                    enrollmentPackage: packagesJoined,
+                    paymentScreenshotName: filePayload.fileName,
+                    paymentScreenshotMime: filePayload.mimeType,
+                    paymentScreenshotBase64: filePayload.base64Data,
+                    email: document.getElementById('email').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    locationTN: document.getElementById('locationTN').value.trim(),
+                    commMode: document.getElementById('commMode').value,
+                    counsellorConsent: document.getElementById('counsellorConsent').checked ? 'Yes' : 'No',
+                    termsAccepted: document.getElementById('termsConsent').checked ? 'Yes' : 'No',
+                    notes: document.getElementById('notes').value.trim() || 'N/A'
+                };
+
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                showStatusAlert(
+                    'success',
+                    'Course Enrollment Registered Successfully!',
+                    `Thank you, ${payload.fullName}! Your enrollment and payment screenshot (${filePayload.fileName}) for ${payload.targetExam} (${packagesJoined}) in the ${BATCH_CODE} have been submitted. We will verify your payment and contact you via ${payload.commMode}.`
+                );
+                form.reset();
+                dropzoneBox.classList.remove('border-emerald-400', 'bg-emerald-50/40');
+                dropzoneBox.classList.add('border-brand-300');
+                filePromptText.textContent = 'Click to upload or drag & drop payment screenshot';
+                fileMetaText.textContent = 'Supports JPG, PNG, WEBP, or PDF (Max 5 MB)';
+
+            } catch (error) {
+                console.error('Submission error:', error);
+                showStatusAlert(
+                    'error',
+                    'Enrollment Submission Failed',
+                    'We could not connect to the server or process your file. Please check your internet connection and try again.'
+                );
+            } finally {
+                setLoading(false);
+            }
+        });
+    </script>
+</body>
+</html>
